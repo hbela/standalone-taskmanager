@@ -55,7 +55,14 @@ On each, before installing the app:
 
 ### 2.3 Demo tasks
 
-About fifteen tasks, so no screen is empty:
+**Use the demo seed (2026-12-16).** Open `standalone-taskmanager://notification-qa`
+(`adb shell am start -a android.intent.action.VIEW -d "standalone-taskmanager://notification-qa"`) and tap
+_Load Demo Data (English, EUR)_ or _(Hungarian, HUF)_. It deletes every task and scheduled notification,
+then inserts 22 tasks ([`lib/demoSeed.ts`](../lib/demoSeed.ts)) that meet the list below, with expenses
+backdated across three months, so the phone's date never has to change. Two things are still done by hand:
+linking one task to a contact (contact ids are per device), and switching the Welcome screen on.
+
+What the set contains, and why:
 
 - **Pending:** six or seven across the next two weeks, mixed priorities, two with reminders, one linked
   to a contact.

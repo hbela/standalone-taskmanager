@@ -1,6 +1,10 @@
 import { Spacing } from '@/constants/theme';
+import { dashboardKeys } from '@/hooks/useDashboardQuery';
+import { taskKeys } from '@/hooks/useTasksQuery';
+import { DemoLanguage, seedDemoData } from '@/lib/demoSeed';
+import { useQueryClient } from '@tanstack/react-query';
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Appbar, Card, Text, useTheme } from 'react-native-paper';
 import {
   cancelAllNotifications,
@@ -13,6 +17,7 @@ import {
 export default function NotificationQAScreen() {
   const theme = useTheme();
   const [log, setLog] = useState<string[]>([]);
+  const queryClient = useQueryClient();
 
   // Helper to append log
   const appendLog = (message: string) => {
@@ -84,6 +89,31 @@ export default function NotificationQAScreen() {
     }
   };
 
+  const handleSeedDemo = (lang: DemoLanguage) => {
+    Alert.alert(
+      'Replace all tasks?',
+      `Every task on this device is deleted and replaced with the ${lang.toUpperCase()} demo set.`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Replace',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await cancelAllNotifications();
+              const count = await seedDemoData(lang);
+              await queryClient.invalidateQueries({ queryKey: taskKeys.all });
+              await queryClient.invalidateQueries({ queryKey: dashboardKeys.all });
+              appendLog(`✅ Demo data (${lang}): ${count} tasks`);
+            } catch (error) {
+              appendLog(`❌ Error: ${error}`);
+            }
+          },
+        },
+      ]
+    );
+  };
+
   const handleClearLog = () => {
     setLog([]);
     appendLog('🧹 Log cleared');
@@ -133,6 +163,22 @@ export default function NotificationQAScreen() {
             onPress={handleCancelAll}
             title="⚠️ Cancel All Notifications"
             subtitle="Clears everything (use with caution)"
+            danger
+            theme={theme}
+          />
+
+          <TestButton 
+            onPress={() => handleSeedDemo('en')}
+            title="🎬 Load Demo Data (English, EUR)"
+            subtitle="Deletes all tasks and notifications first"
+            danger
+            theme={theme}
+          />
+
+          <TestButton 
+            onPress={() => handleSeedDemo('hu')}
+            title="🎬 Load Demo Data (Hungarian, HUF)"
+            subtitle="Deletes all tasks and notifications first"
             danger
             theme={theme}
           />
