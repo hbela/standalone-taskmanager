@@ -51,6 +51,16 @@
         "noPendingTasks": "Aucune tâche en attente",
         "noOverdueTasks": "Aucune tâche en retard",
         "deleteConfirm": "Êtes-vous sûr de vouloir supprimer \"%{title}\"?",
+        "recurrenceSummary": {
+            "daily": "Se répète chaque jour",
+            "weekly": "Se répète chaque semaine",
+            "monthly": "Se répète chaque mois",
+            "yearly": "Se répète chaque année",
+            "dailyInterval": "Tous les %{count} jours",
+            "weeklyInterval": "Toutes les %{count} semaines",
+            "monthlyInterval": "Tous les %{count} mois",
+            "yearlyInterval": "Tous les %{count} ans"
+        },
         "priorities": {
             "low": "Faible",
             "medium": "Moyenne",

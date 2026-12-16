@@ -1,4 +1,5 @@
 import { Spacing } from '@/constants/theme';
+import { useTranslation } from '@/hooks/useTranslation';
 import { getRecurrenceSummary } from '@/lib/recurrenceUtils';
 import { isTaskOverdue } from '@/lib/taskUtils';
 import { Task } from '@/types/task';
@@ -32,11 +33,11 @@ export default function TaskCard({
   task,
   onPress
 }: TaskCardProps) {
-  // const { t } = useTranslation();
+  const { t } = useTranslation();
   const theme = useTheme();
   const isOverdue = isTaskOverdue(task);
   const priorityColor = getPriorityColor(task.priority);
-  const recurrenceSummary = getRecurrenceSummary(task.recurrenceFrequency, task.recurrenceInterval || 1);
+  const recurrenceSummary = getRecurrenceSummary(t, task.recurrenceFrequency, task.recurrenceInterval || 1);
 
   return (
     <Card
