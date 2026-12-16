@@ -58,6 +58,16 @@
         "thisTaskOnly": "This task only",
         "thisAndFuture": "This and future",
         "entireSeries": "Entire series",
+        "recurrenceSummary": {
+            "daily": "Repeats daily",
+            "weekly": "Repeats weekly",
+            "monthly": "Repeats monthly",
+            "yearly": "Repeats yearly",
+            "dailyInterval": "Every %{count} days",
+            "weeklyInterval": "Every %{count} weeks",
+            "monthlyInterval": "Every %{count} months",
+            "yearlyInterval": "Every %{count} years"
+        },
         "priorities": {
             "low": "Low",
             "medium": "Medium",

@@ -51,6 +51,23 @@
         "noPendingTasks": "Nincsenek függőben lévő feladatok",
         "noOverdueTasks": "Nincsenek lejárt feladatok",
         "deleteConfirm": "Biztosan törölni szeretné: \"%{title}\"?",
+        "recurrence": "Ismétlődés",
+        "recurringEditTitle": "Ismétlődő feladat szerkesztése",
+        "recurringEditMessage": "Csak erre a feladatra, erre és a következőkre, vagy a teljes sorozatra alkalmazza a módosításokat?",
+        "recurringDeleteMessage": "Csak ezt a feladatot törli, ezt és a következőket, vagy a teljes ismétlődő sorozatot?",
+        "thisTaskOnly": "Csak ezt a feladatot",
+        "thisAndFuture": "Ezt és a következőket",
+        "entireSeries": "A teljes sorozatot",
+        "recurrenceSummary": {
+            "daily": "Naponta ismétlődik",
+            "weekly": "Hetente ismétlődik",
+            "monthly": "Havonta ismétlődik",
+            "yearly": "Évente ismétlődik",
+            "dailyInterval": "%{count} naponta",
+            "weeklyInterval": "%{count} hetente",
+            "monthlyInterval": "%{count} havonta",
+            "yearlyInterval": "%{count} évente"
+        },
         "priorities": {
             "low": "Alacsony",
             "medium": "Közepes",
@@ -188,6 +205,19 @@
         "bill": "Kiadások",
         "billOptional": "Kiadások (Opcionális)",
         "currency": "Pénznem",
+        "repeat": "Ismétlés",
+        "repeatEvery": "Ismétlés ennyi időnként",
+        "repeatFrequency": "Gyakoriság",
+        "interval": "Időköz",
+        "endDateOptional": "Befejező dátum (ÉÉÉÉ-HH-NN)",
+        "occurrencesOptional": "Alkalmak száma",
+        "occurrenceCount": "Alkalmak száma",
+        "recurrence": {
+            "daily": "Naponta",
+            "weekly": "Hetente",
+            "monthly": "Havonta",
+            "yearly": "Évente"
+        },
         "placeholders": {
             "title": "Feladat címe",
             "description": "Részletek a feladatról",
@@ -202,7 +232,11 @@
             "billInvalid": "A számla összegének érvényes számnak kell lennie",
             "billNegative": "A számla összege nem lehet negatív",
             "dueDateInPast": "Az esedékesség dátumának és időpontjának a jövőben kell lennie.",
-            "recurrenceStartInPast": "Az ismétlődő feladatoknak a jövőben kell kezdődniük."
+            "recurrenceStartInPast": "Az ismétlődő feladatoknak a jövőben kell kezdődniük.",
+            "recurrenceNeedsDueDate": "Az ismétlődő feladathoz határidő szükséges.",
+            "recurrenceIntervalInvalid": "Az ismétlési időköz legalább 1 legyen.",
+            "recurrenceCountInvalid": "Az alkalmak száma legalább 1 legyen.",
+            "recurrenceEndDateInvalid": "A befejező dátum formátuma ÉÉÉÉ-HH-NN legyen."
         }
     },
     "success": "Siker",
@@ -228,6 +262,8 @@
         "buttonShort": "Exportálás",
         "confirm": "%{count} feladat exportálása Google Drive-ra?",
         "confirmSingle": "1 feladat exportálása Google Drive-ra?",
+        "confirmCompleted": "%{count} befejezett feladat exportálása Google Drive-ra?",
+        "confirmCompletedSingle": "1 befejezett feladat exportálása Google Drive-ra?",
         "backupNote": "Ez biztonsági mentést készít a befejezett feladatokról CSV fájlként.",
         "success": "Feladatok sikeresen exportálva!",
         "successWithLink": "Fájl feltöltve a Google Drive-ra!",

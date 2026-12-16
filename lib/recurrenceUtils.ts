@@ -153,19 +153,23 @@ export function recurrenceSeriesToRule(series: RecurrenceSeries): RecurrenceRule
   };
 }
 
-export function getRecurrenceSummary(frequency?: RecurrenceFrequency | null, interval: number = 1): string | null {
+/** The `t` from `useTranslation()`. Passed in so this module stays free of i18n and React. */
+export type Translate = (scope: string, options?: Record<string, unknown>) => string;
+
+/**
+ * "Repeats weekly", or "Every 2 weeks" when the interval is above 1, in the app's language.
+ * Keys: `tasks.recurrenceSummary.<frequency>` and `.<frequency>Interval` (with `%{count}`).
+ */
+export function getRecurrenceSummary(
+  t: Translate,
+  frequency?: RecurrenceFrequency | null,
+  interval: number = 1,
+): string | null {
   if (!frequency) return null;
-  const cadence = interval > 1 ? `Every ${interval}` : 'Every';
-  switch (frequency) {
-    case 'daily':
-      return interval > 1 ? `${cadence} days` : 'Repeats daily';
-    case 'weekly':
-      return interval > 1 ? `${cadence} weeks` : 'Repeats weekly';
-    case 'monthly':
-      return interval > 1 ? `${cadence} months` : 'Repeats monthly';
-    case 'yearly':
-      return interval > 1 ? `${cadence} years` : 'Repeats yearly';
-  }
+  const count = normalizeInterval(interval);
+  return count > 1
+    ? t(`tasks.recurrenceSummary.${frequency}Interval`, { count })
+    : t(`tasks.recurrenceSummary.${frequency}`);
 }
 
 export function createOccurrenceInput(

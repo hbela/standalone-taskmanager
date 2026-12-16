@@ -1,4 +1,4 @@
-import { calculateRecurrenceDates, getRecurrenceSummary } from '../../lib/recurrenceUtils';
+import { calculateRecurrenceDates } from '../../lib/recurrenceUtils';
 
 describe('recurrenceUtils', () => {
   it('generates daily occurrences with an interval and count', () => {
@@ -59,8 +59,5 @@ describe('recurrenceUtils', () => {
     expect(dates).toEqual(['2026-05-01', '2026-05-02', '2026-05-03']);
   });
 
-  it('formats recurrence summaries', () => {
-    expect(getRecurrenceSummary('weekly', 1)).toBe('Repeats weekly');
-    expect(getRecurrenceSummary('monthly', 2)).toBe('Every 2 months');
-  });
+  // getRecurrenceSummary is tested in lib/recurrenceUtils.test.ts, against the real translation files.
 });

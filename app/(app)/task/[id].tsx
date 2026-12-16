@@ -80,7 +80,7 @@ export default function TaskDetailScreen() {
   const taskStatus = getTaskStatus(task);
   const statusColor = getStatusColor(taskStatus);
   const statusLabel = getStatusLabel(taskStatus, t);
-  const recurrenceSummary = getRecurrenceSummary(task.recurrenceFrequency, task.recurrenceInterval || 1);
+  const recurrenceSummary = getRecurrenceSummary(t, task.recurrenceFrequency, task.recurrenceInterval || 1);
 
   const priorityColors = {
       urgent: '#FF3B30',
