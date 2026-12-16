@@ -60,8 +60,9 @@ function RootLayoutNav() {
         await initializeDatabase();
         logInfo('Database', 'Database initialized');
         
+        // Sample tasks are for development only: a real install starts empty.
         // SQL seed scripts depend on native SQLite and should not run on web.
-        if (Platform.OS !== 'web') {
+        if (__DEV__ && Platform.OS !== 'web') {
           try {
             const { seedDatabaseEn } = await import('@/lib/seedTasks');
             await seedDatabaseEn();
