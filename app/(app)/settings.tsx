@@ -14,6 +14,8 @@ import { Appbar, Avatar, Button, Card, IconButton, List, Switch, Text, useTheme 
 
 const WELCOME_SHOWN_KEY = '@task_manager_welcome_shown';
 const SHOW_SENTRY_ERROR_TRIGGER = false;
+// Demo-data and notification tools: dev builds and EAS preview builds only (eas.json sets the variant).
+const SHOW_DEMO_TOOLS = __DEV__ || process.env.EXPO_PUBLIC_APP_VARIANT === 'preview';
 
 export default function SettingsScreen() {
   const { key } = useContext(LanguageContext);
@@ -206,6 +208,15 @@ export default function SettingsScreen() {
                     >
                         Preview Welcome Screen
                     </Button>
+                    {SHOW_DEMO_TOOLS && (
+                        <Button 
+                            mode="outlined" 
+                            icon="movie-open" 
+                            onPress={() => router.push('/notification-qa')}
+                        >
+                            Demo Tools
+                        </Button>
+                    )}
                     {SHOW_SENTRY_ERROR_TRIGGER && (
                         <Button 
                             mode="contained" 

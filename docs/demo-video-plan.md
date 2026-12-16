@@ -38,29 +38,47 @@ The recurrence line on the task card and the details screen (_Hetente ismétlőd
 localised too (2026-12-16): `getRecurrenceSummary` takes `t` and reads `tasks.recurrenceSummary.*`,
 in all four languages.
 
-### 2.2 Two phones, two data sets
+### 2.2 One spare phone, both languages in turn
 
-Use **two emulator profiles** (or clear app data between runs), one per language. Task titles are typed
-data, not translated labels: an English task list inside the Hungarian app gives it away.
+**No emulator** (decided 2026-12-16): everything is recorded on a **spare Android phone** running an
+EAS **preview** build from expo.dev. A preview build is a release build: no dev menu or reload overlay on
+screen, and no sample tasks at first launch.
 
-On each, before installing the app:
+Build once and install it from the link or QR code expo.dev shows (allow _Install unknown apps_ for the
+browser):
 
-- Phone language and region set to the video's language (`en-GB` / `hu-HU`), so dates, the default
-  currency and the date picker match.
-- **Fictitious contacts only** — the contact search reads the real address book. Five or six people
-  with names suited to the language (e.g. _Anna Smith_ / _Kiss Anna_), one with a street address.
-- Signed in to a **demo Google account** for the Drive export; its name and avatar appear on the
-  consent screen.
+```powershell
+eas build -p android --profile preview
+```
+
+Set the phone up once, before installing the app:
+
+- **Demo Google account only.** It syncs contacts and appears on the Drive consent screen, so the
+  phone carries no real account.
+- **Fictitious contacts only**: the contact search reads the address book. Add both sets, about five
+  people each, with names suited to each language (e.g. _Anna Smith_ / _Kiss Anna_), one per set with a street
+  address. Scene 2 searches by name, so the other language's set never shows.
 - Light theme to start; dark mode is switched on in scene 8.
+
+Then, **for each language**, English first:
+
+1. Phone language and region set to the video's language (`en-GB` / `hu-HU`), so dates, the default
+   currency and the date picker match. Check that the app's own language in Settings matches too.
+2. Settings → Developer → **Demo Tools** → _Load Demo Data_ for that language (§2.3).
+3. Link one pending task to a contact from that language's set, and switch the Welcome screen on.
+4. Record all of that language's clips before switching to the other.
+
+Task titles are typed data, not translated labels: always reload the demo data after switching
+language, or an English task list shows inside the Hungarian app.
 
 ### 2.3 Demo tasks
 
-**Use the demo seed (2026-12-16).** Open `standalone-taskmanager://notification-qa`
-(`adb shell am start -a android.intent.action.VIEW -d "standalone-taskmanager://notification-qa"`) and tap
-_Load Demo Data (English, EUR)_ or _(Hungarian, HUF)_. It deletes every task and scheduled notification,
-then inserts 22 tasks ([`lib/demoSeed.ts`](../lib/demoSeed.ts)) that meet the list below, with expenses
-backdated across three months, so the phone's date never has to change. Two things are still done by hand:
-linking one task to a contact (contact ids are per device), and switching the Welcome screen on.
+**Use the demo seed.** In the preview build, Settings → Developer → **Demo Tools** opens the QA screen
+(the button exists only in dev and preview builds, never in production). Tap _Load Demo Data (English,
+EUR)_ or _(Hungarian, HUF)_. It deletes every task and scheduled notification, then inserts 22 tasks
+([`lib/demoSeed.ts`](../lib/demoSeed.ts)) that meet the list below, with expenses backdated across three
+months, so the phone's date never has to change. Linking a contact and the Welcome screen are done by hand
+(§2.2 step 3).
 
 What the set contains, and why:
 
@@ -72,9 +90,7 @@ What the set contains, and why:
   - _Billing by Category_ groups by **task title**. Repeat a few titles — _Groceries / Bevásárlás_,
     _Fuel / Tankolás_, _Electricity bill / Villanyszámla_ — or the pie chart is ten unique slivers.
   - _Monthly Billing_ dates an expense by its **completion date** (then due date, then creation date).
-    A task completed today counts in this month. To get bars for the last three months, turn off
-    automatic date on the phone, set it back a month, create and complete that month's tasks, repeat,
-    then **turn automatic date back on** before recording.
+    A task completed today counts in this month. The seed backdates completions over three months.
   - One currency per video: EUR in English, HUF in Hungarian.
 - **Welcome screen** switched on in Settings, so scene 1 can open on it.
 
@@ -86,23 +102,18 @@ and exact alarms first, or nothing arrives.
 
 ## 3. Recording
 
-- **Tool:** `scrcpy --record scene-2.mp4` on the emulator or a real phone. It records at the phone's
-  own resolution with no time limit; `adb shell screenrecord` stops at three minutes.
-- **Status bar:** Android's demo mode gives a clean bar — full battery, full signal, 09:41:
-
-  ```powershell
-  adb shell settings put global sysui_demo_allowed 1
-  adb shell am broadcast -a com.android.systemui.demo -e command enter
-  adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0941
-  adb shell am broadcast -a com.android.systemui.demo -e command notifications -e visible false
-  ```
-
-  Turn demo mode off (`-e command exit`) for scene 1, which needs the real notification.
-- **Touches:** turn on _Show taps_ in Developer options, so the viewer sees where the finger lands.
+- **Tool:** the phone's own **screen recorder** (Quick Settings → Screen record, Android 11+), with
+  _Show touches on screen_ switched on and audio off. Copy the clips to the PC afterwards. Optional: if
+  the phone is plugged into the PC over USB, `scrcpy --record en-2-create.mp4` records without the
+  recorder's own indicator and allows Android's demo-mode status bar; it needs adb but no emulator.
+- **Status bar:** charge the phone fully, keep Wi-Fi on, and turn on _Do Not Disturb_ so no other
+  notification drops in. Turn Do Not Disturb **off** for scene 1, which needs the real notification.
+- **Touches:** if the recorder has no _Show touches_ option, turn on _Show taps_ in Developer options,
+  so the viewer sees where the finger lands.
 - **One clip per scene**, never one long take; pause two seconds before and after each action.
 - **Voice input:** say the dictated title clearly and leave the microphone held until the words appear.
   Record the scene again rather than fixing a misheard word by typing.
-- **Order:** all English clips on the English phone, then all Hungarian clips on the Hungarian one.
+- **Order:** all English clips, then switch the phone to Hungarian (§2.2) and record all Hungarian clips.
 
 Name the files `en-1-hook.mp4`, `en-2-create.mp4`, … so each upload's scene is obvious.
 
@@ -222,7 +233,8 @@ final cut.
 
 - [x] §2.1 recurrence keys translated in `hu.json`
 - [x] §2.1 recurrence summary on the task card and details screen localised
-- [ ] Two phones prepared: language, fictitious contacts, demo Google account, demo tasks
+- [ ] Preview build installed on the spare phone; demo Google account and fictitious contacts set up
+- [ ] Demo data loaded and a contact linked, once per language
 - [ ] Dashboard shows three months of bars and a readable pie chart in both languages
 - [ ] Reminder notification recorded in both languages
 - [ ] No real name, contact, email or account on any frame, including the Drive consent screen
