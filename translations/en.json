@@ -207,9 +207,11 @@
         "currency": "Currency",
         "repeat": "Repeat",
         "repeatEvery": "Repeat every",
+        "repeatFrequency": "Frequency",
         "interval": "Interval",
         "endDateOptional": "End date (YYYY-MM-DD)",
         "occurrencesOptional": "Count",
+        "occurrenceCount": "Count",
         "recurrence": {
             "daily": "Daily",
             "weekly": "Weekly",

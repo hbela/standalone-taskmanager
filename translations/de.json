@@ -51,6 +51,13 @@
         "noPendingTasks": "Keine ausstehenden Aufgaben",
         "noOverdueTasks": "Keine überfälligen Aufgaben",
         "deleteConfirm": "Möchten Sie \"%{title}\" wirklich löschen?",
+        "recurrence": "Wiederholung",
+        "recurringEditTitle": "Wiederkehrende Aufgabe bearbeiten",
+        "recurringEditMessage": "Änderungen nur auf diese Aufgabe, auf diese und alle folgenden oder auf die gesamte Serie anwenden?",
+        "recurringDeleteMessage": "Nur diese Aufgabe, diese und alle folgenden oder die gesamte wiederkehrende Serie löschen?",
+        "thisTaskOnly": "Nur diese Aufgabe",
+        "thisAndFuture": "Diese und folgende",
+        "entireSeries": "Gesamte Serie",
         "recurrenceSummary": {
             "daily": "Wiederholt sich täglich",
             "weekly": "Wiederholt sich wöchentlich",
@@ -85,6 +92,8 @@
     "settings": {
         "title": "Einstellungen",
         "language": "Sprache",
+        "profile": "Profil",
+        "appearance": "Darstellung",
         "notifications": "Benachrichtigungen",
         "about": "Über",
         "showWelcomeScreen": "Willkommensbildschirm anzeigen",
@@ -196,6 +205,19 @@
         "bill": "Ausgaben",
         "billOptional": "Ausgaben (Optional)",
         "currency": "Währung",
+        "repeat": "Wiederholen",
+        "repeatEvery": "Wiederholen alle",
+        "repeatFrequency": "Häufigkeit",
+        "interval": "Intervall",
+        "endDateOptional": "Enddatum (JJJJ-MM-TT)",
+        "occurrencesOptional": "Anzahl",
+        "occurrenceCount": "Anzahl",
+        "recurrence": {
+            "daily": "Täglich",
+            "weekly": "Wöchentlich",
+            "monthly": "Monatlich",
+            "yearly": "Jährlich"
+        },
         "placeholders": {
             "title": "Aufgabentitel",
             "description": "Details zur Aufgabe",
@@ -210,7 +232,11 @@
             "billInvalid": "Rechnungsbetrag muss eine gültige Zahl sein",
             "billNegative": "Rechnungsbetrag kann nicht negativ sein",
             "dueDateInPast": "Fälligkeitsdatum und Uhrzeit müssen in der Zukunft liegen.",
-            "recurrenceStartInPast": "Wiederkehrende Aufgaben müssen in der Zukunft beginnen."
+            "recurrenceStartInPast": "Wiederkehrende Aufgaben müssen in der Zukunft beginnen.",
+            "recurrenceNeedsDueDate": "Wiederkehrende Aufgaben benötigen ein Fälligkeitsdatum.",
+            "recurrenceIntervalInvalid": "Das Wiederholungsintervall muss mindestens 1 sein.",
+            "recurrenceCountInvalid": "Die Anzahl muss mindestens 1 sein.",
+            "recurrenceEndDateInvalid": "Das Enddatum muss das Format JJJJ-MM-TT haben."
         }
     },
     "success": "Erfolg",
@@ -236,6 +262,8 @@
         "buttonShort": "Exportieren",
         "confirm": "%{count} Aufgaben nach Google Drive exportieren?",
         "confirmSingle": "1 Aufgabe nach Google Drive exportieren?",
+        "confirmCompleted": "%{count} erledigte Aufgaben nach Google Drive exportieren?",
+        "confirmCompletedSingle": "1 erledigte Aufgabe nach Google Drive exportieren?",
         "backupNote": "Dies erstellt eine Sicherungskopie Ihrer erledigten Aufgaben als CSV-Datei.",
         "success": "Aufgaben erfolgreich exportiert!",
         "successWithLink": "Datei auf Google Drive hochgeladen!",

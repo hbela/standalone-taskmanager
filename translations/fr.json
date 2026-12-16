@@ -51,6 +51,13 @@
         "noPendingTasks": "Aucune tâche en attente",
         "noOverdueTasks": "Aucune tâche en retard",
         "deleteConfirm": "Êtes-vous sûr de vouloir supprimer \"%{title}\"?",
+        "recurrence": "Récurrence",
+        "recurringEditTitle": "Modifier la tâche récurrente",
+        "recurringEditMessage": "Appliquer ces modifications à cette tâche uniquement, à celle-ci et aux suivantes, ou à toute la série ?",
+        "recurringDeleteMessage": "Supprimer cette tâche uniquement, celle-ci et les suivantes, ou toute la série récurrente ?",
+        "thisTaskOnly": "Cette tâche uniquement",
+        "thisAndFuture": "Celle-ci et les suivantes",
+        "entireSeries": "Toute la série",
         "recurrenceSummary": {
             "daily": "Se répète chaque jour",
             "weekly": "Se répète chaque semaine",
@@ -86,6 +93,7 @@
         "title": "Paramètres",
         "language": "Langue",
         "profile": "Profil",
+        "appearance": "Apparence",
         "notifications": "Notifications",
         "about": "À propos",
         "showWelcomeScreen": "Afficher l'écran de bienvenue",
@@ -197,6 +205,19 @@
         "bill": "Dépenses",
         "billOptional": "Dépenses (Optionnel)",
         "currency": "Devise",
+        "repeat": "Répéter",
+        "repeatEvery": "Répéter tous les",
+        "repeatFrequency": "Fréquence",
+        "interval": "Intervalle",
+        "endDateOptional": "Date de fin (AAAA-MM-JJ)",
+        "occurrencesOptional": "Nombre d'occurrences",
+        "occurrenceCount": "Nombre d'occurrences",
+        "recurrence": {
+            "daily": "Quotidienne",
+            "weekly": "Hebdomadaire",
+            "monthly": "Mensuelle",
+            "yearly": "Annuelle"
+        },
         "placeholders": {
             "title": "Titre de la tâche",
             "description": "Détails de la tâche",
@@ -211,7 +232,11 @@
             "billInvalid": "Le montant de la facture doit être un nombre valide",
             "billNegative": "Le montant de la facture ne peut pas être négatif",
             "dueDateInPast": "La date et l'heure d'échéance doivent être dans le futur.",
-            "recurrenceStartInPast": "Les tâches récurrentes doivent commencer dans le futur."
+            "recurrenceStartInPast": "Les tâches récurrentes doivent commencer dans le futur.",
+            "recurrenceNeedsDueDate": "Les tâches récurrentes nécessitent une date d'échéance.",
+            "recurrenceIntervalInvalid": "L'intervalle de répétition doit être d'au moins 1.",
+            "recurrenceCountInvalid": "Le nombre d'occurrences doit être d'au moins 1.",
+            "recurrenceEndDateInvalid": "La date de fin doit être au format AAAA-MM-JJ."
         }
     },
     "success": "Succès",
@@ -237,6 +262,8 @@
         "buttonShort": "Exporter",
         "confirm": "Exporter %{count} tâches vers Google Drive?",
         "confirmSingle": "Exporter 1 tâche vers Google Drive?",
+        "confirmCompleted": "Exporter %{count} tâches terminées vers Google Drive?",
+        "confirmCompletedSingle": "Exporter 1 tâche terminée vers Google Drive?",
         "backupNote": "Cela créera une sauvegarde de vos tâches terminées sous forme de fichier CSV.",
         "success": "Tâches exportées avec succès!",
         "successWithLink": "Fichier téléchargé sur Google Drive!",
