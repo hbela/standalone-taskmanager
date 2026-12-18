@@ -1,8 +1,10 @@
+import ReminderTapHandler from '@/components/ReminderTapHandler';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Ionicons } from '@expo/vector-icons';
 import { CommonActions } from '@react-navigation/native';
 import { Tabs } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
+import { Platform } from 'react-native';
 import { BottomNavigation, Text, useTheme } from 'react-native-paper';
 
 export default function AppLayout() {
@@ -74,6 +76,8 @@ export default function AppLayout() {
   }), []);
 
   return (
+    <>
+    {Platform.OS !== 'web' && <ReminderTapHandler />}
     <Tabs
       screenOptions={screenOptions}
       tabBar={({ navigation, state, descriptors, insets }) => {
@@ -168,5 +172,6 @@ export default function AppLayout() {
       <Tabs.Screen name="contacts" options={{ href: null }} />
       <Tabs.Screen name="task" options={{ href: null, title: '' }} />
     </Tabs>
+    </>
   );
 }

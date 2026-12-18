@@ -183,21 +183,6 @@ export class NotificationService {
   }
 
   /**
-   * Set up notification response listener (for when user taps notification)
-   * @param onNotificationTap - Callback function that receives the task ID
-   * @returns Subscription object (call .remove() to unsubscribe)
-   */
-  setupNotificationListener(onNotificationTap: (taskId: string) => void) {
-    return Notifications.addNotificationResponseReceivedListener((response) => {
-      const taskId = response.notification.request.content.data.taskId as string;
-      if (taskId) {
-        console.log('Notification tapped for task:', taskId);
-        onNotificationTap(taskId);
-      }
-    });
-  }
-
-  /**
    * Get the push token (if registered)
    */
   getPushToken(): string | null {

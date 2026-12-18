@@ -1,4 +1,5 @@
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import ReminderSettings from '@/components/ReminderSettings';
 import ScreenshotCaptureButton from '@/components/ScreenshotCaptureButton';
 import { Spacing } from '@/constants/theme';
 import { LanguageContext } from '@/context/LanguageContext';
@@ -115,6 +116,8 @@ export default function SettingsScreen() {
                 </Card.Content>
             </Card>
         </List.Section>
+
+        <ReminderSettings />
 
         <LanguageSwitcher />
         
