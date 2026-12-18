@@ -1,6 +1,12 @@
 {
     "locale": "fr",
     "welcome": "Bienvenue",
+    "currencies": {
+        "USD": "Dollar américain",
+        "EUR": "Euro",
+        "GBP": "Livre sterling",
+        "HUF": "Forint hongrois"
+    },
     "tabs": {
         "tasks": "Tâches",
         "calendar": "Agenda",
@@ -118,6 +124,7 @@
         "about": "À propos",
         "version": "Version",
         "storage": "Stockage",
+        "storageLocal": "Sur cet appareil",
         "madeWithLove": "Fait avec ❤️ pour la productivité",
         "totalBilling": "Facturation Totale",
         "currentTotalMonthlyExpenses": "Dépenses mensuelles totales actuelles :",

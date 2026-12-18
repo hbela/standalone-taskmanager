@@ -1,6 +1,12 @@
 {
     "locale": "hu",
     "welcome": "Üdvözöljük",
+    "currencies": {
+        "USD": "Amerikai dollár",
+        "EUR": "Euró",
+        "GBP": "Angol font",
+        "HUF": "Magyar forint"
+    },
     "tabs": {
         "tasks": "Feladatok",
         "calendar": "Naptár",
@@ -118,6 +124,7 @@
         "about": "Névjegy",
         "version": "Verzió",
         "storage": "Tárhely",
+        "storageLocal": "Ezen az eszközön",
         "madeWithLove": "Szeretettel készült a produktivitásért ❤️",
         "totalBilling": "Számlák Összege",
         "currentTotalMonthlyExpenses": "Aktuális havi összes kiadás:",
