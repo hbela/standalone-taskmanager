@@ -50,3 +50,6 @@ app-example
 /android
 
 .env.local
+
+# Tester email addresses (private)
+docs/testers.csv
