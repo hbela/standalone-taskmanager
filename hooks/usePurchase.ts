@@ -4,7 +4,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
-import { type Product, type ProductPurchase } from 'react-native-iap';
+import { ErrorCode, type Product, type Purchase } from 'react-native-iap';
 import { IAP_AVAILABLE } from '@/constants/iap';
 import {
   initIAP,
@@ -23,6 +23,8 @@ interface UsePurchaseReturn {
   isLoading: boolean;
   isPurchasing: boolean;
   isSupporter: boolean;
+  /** Purchases completed since the screen opened */
+  completedPurchases: number;
   error: string | null;
   purchase: (productId: string) => Promise<void>;
   restore: () => Promise<void>;
@@ -33,6 +35,7 @@ export function usePurchase(): UsePurchaseReturn {
   const [isLoading, setIsLoading] = useState(true);
   const [isPurchasing, setIsPurchasing] = useState(false);
   const [isSupporter, setIsSupporter] = useState(false);
+  const [completedPurchases, setCompletedPurchases] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
   // Check local supporter status
@@ -47,7 +50,13 @@ export function usePurchase(): UsePurchaseReturn {
 
   // Handle successful purchase
   const handlePurchaseUpdate = useCallback(
-    async (purchase: ProductPurchase) => {
+    async (purchase: Purchase) => {
+      // Not paid yet (e.g. cash payment): the store reports it again once it is
+      if (purchase.purchaseState === 'pending') {
+        setIsPurchasing(false);
+        return;
+      }
+
       try {
         // Acknowledge/consume the purchase
         await acknowledgePurchase(purchase);
@@ -58,6 +67,7 @@ export function usePurchase(): UsePurchaseReturn {
         await savePurchase(purchase.productId, transactionId);
 
         setIsSupporter(true);
+        setCompletedPurchases((n) => n + 1);
         setIsPurchasing(false);
         logInfo('usePurchase', `Purchase complete: ${purchase.productId}`);
       } catch (err) {
@@ -73,7 +83,7 @@ export function usePurchase(): UsePurchaseReturn {
   const handlePurchaseError = useCallback(
     (err: { message?: string; code?: string }) => {
       // User cancelled is not a real error
-      if (err.code === 'E_USER_CANCELLED') {
+      if (err.code === ErrorCode.UserCancelled) {
         setIsPurchasing(false);
         return;
       }
@@ -161,6 +171,7 @@ export function usePurchase(): UsePurchaseReturn {
     isLoading,
     isPurchasing,
     isSupporter,
+    completedPurchases,
     error,
     purchase,
     restore,
