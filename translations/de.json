@@ -7,6 +7,18 @@
         "GBP": "Britisches Pfund",
         "HUF": "Ungarischer Forint"
     },
+    "notifications": {
+        "due5min": "⏰ In 5 Minuten fällig!",
+        "due15min": "⏰ In 15 Minuten fällig!",
+        "due30min": "⏰ In 30 Minuten fällig!",
+        "due1hour": "⏰ In 1 Stunde fällig!",
+        "due2hours": "📋 In 2 Stunden fällig",
+        "due12hours": "📋 In 12 Stunden fällig",
+        "dueTomorrow": "📋 Morgen fällig",
+        "dueInDays": "📋 In %{count} Tagen fällig",
+        "dailyTitle": "📋 Ihre Aufgaben für heute",
+        "dailyBody": "Sehen Sie sich Ihre heutigen Aufgaben an"
+    },
     "tabs": {
         "tasks": "Aufgaben",
         "calendar": "Kalender",
@@ -108,6 +120,8 @@
         "language": "Sprache",
         "profile": "Profil",
         "appearance": "Darstellung",
+        "lightMode": "Heller Modus",
+        "darkMode": "Dunkler Modus",
         "notifications": "Benachrichtigungen",
         "about": "Über",
         "showWelcomeScreen": "Willkommensbildschirm anzeigen",
@@ -125,6 +139,7 @@
         "version": "Version",
         "storage": "Speicher",
         "storageLocal": "Auf diesem Gerät",
+        "noMonthlyData": "Keine monatlichen Daten verfügbar",
         "madeWithLove": "Mit ❤️ für Produktivität gemacht",
         "totalBilling": "Gesamtrechnung",
         "currentTotalMonthlyExpenses": "Aktuelle monatliche Gesamtausgaben:",
@@ -192,6 +207,7 @@
     "common": {
         "locale": "de-DE",
         "languageCode": "de",
+        "select": "Auswählen",
         "save": "Speichern",
         "cancel": "Abbrechen",
         "delete": "Löschen",

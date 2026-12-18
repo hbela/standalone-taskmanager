@@ -7,6 +7,18 @@
         "GBP": "British Pound",
         "HUF": "Hungarian Forint"
     },
+    "notifications": {
+        "due5min": "⏰ Task due in 5 minutes!",
+        "due15min": "⏰ Task due in 15 minutes!",
+        "due30min": "⏰ Task due in 30 minutes!",
+        "due1hour": "⏰ Task due in 1 hour!",
+        "due2hours": "📋 Task due in 2 hours",
+        "due12hours": "📋 Task due in 12 hours",
+        "dueTomorrow": "📋 Task due tomorrow",
+        "dueInDays": "📋 Task due in %{count} days",
+        "dailyTitle": "📋 Your Daily Tasks",
+        "dailyBody": "Check your tasks for today"
+    },
     "tabs": {
         "tasks": "Tasks",
         "calendar": "Calendar",
@@ -108,6 +120,8 @@
         "language": "Language",
         "profile": "Profile",
         "appearance": "Appearance",
+        "lightMode": "Light Mode",
+        "darkMode": "Dark Mode",
         "notifications": "Notifications",
         "about": "About",
         "showWelcomeScreen": "Show Welcome Screen",
@@ -125,6 +139,7 @@
         "version": "Version",
         "storage": "Storage",
         "storageLocal": "On this device",
+        "noMonthlyData": "No monthly data available",
         "madeWithLove": "Made with ❤️ for productivity",
         "totalBilling": "Total Billing",
         "currentTotalMonthlyExpenses": "Current total monthly expenses:",
@@ -192,6 +207,7 @@
     "common": {
         "locale": "en-US",
         "languageCode": "en",
+        "select": "Select",
         "save": "Save",
         "cancel": "Cancel",
         "delete": "Delete",

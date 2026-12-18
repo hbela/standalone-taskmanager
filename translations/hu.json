@@ -7,6 +7,18 @@
         "GBP": "Angol font",
         "HUF": "Magyar forint"
     },
+    "notifications": {
+        "due5min": "⏰ 5 perc múlva esedékes!",
+        "due15min": "⏰ 15 perc múlva esedékes!",
+        "due30min": "⏰ 30 perc múlva esedékes!",
+        "due1hour": "⏰ 1 óra múlva esedékes!",
+        "due2hours": "📋 2 óra múlva esedékes",
+        "due12hours": "📋 12 óra múlva esedékes",
+        "dueTomorrow": "📋 Holnap esedékes",
+        "dueInDays": "📋 %{count} nap múlva esedékes",
+        "dailyTitle": "📋 Mai feladatok",
+        "dailyBody": "Nézze meg a mai feladatait"
+    },
     "tabs": {
         "tasks": "Feladatok",
         "calendar": "Naptár",
@@ -109,6 +121,8 @@
         "profile": "Profil",
         "notifications": "Értesítések",
         "appearance": "Megjelenés",
+        "lightMode": "Világos mód",
+        "darkMode": "Sötét mód",
         "about": "Névjegy",
         "showWelcomeScreen": "Üdvözlő képernyő megjelenítése",
         "showWelcomeScreenDescription": "Üdvözlő képernyő megjelenítése az alkalmazás indításakor"
@@ -125,6 +139,7 @@
         "version": "Verzió",
         "storage": "Tárhely",
         "storageLocal": "Ezen az eszközön",
+        "noMonthlyData": "Nincs havi adat",
         "madeWithLove": "Szeretettel készült a produktivitásért ❤️",
         "totalBilling": "Számlák Összege",
         "currentTotalMonthlyExpenses": "Aktuális havi összes kiadás:",
@@ -192,6 +207,7 @@
     "common": {
         "locale": "hu-HU",
         "languageCode": "hu",
+        "select": "Válasszon",
         "save": "Mentés",
         "cancel": "Mégse",
         "delete": "Törlés",

@@ -83,7 +83,7 @@ export default function SettingsScreen() {
             <Card style={styles.card} mode="elevated">
                 <Card.Content style={{ padding: 0 }}>
                     <List.Item
-                        title={isDark ? "Dark Mode" : "Light Mode"}
+                        title={t(isDark ? 'settings.darkMode' : 'settings.lightMode')}
                         left={props => <List.Icon {...props} icon="theme-light-dark" />}
                         right={props => (
                             <IconButton
