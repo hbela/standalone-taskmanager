@@ -113,8 +113,7 @@ function RootLayoutNav() {
         
         const subscription = notificationService.setupNotificationListener((taskId) => {
           logInfo('Notifications', 'Notification tapped for task:', taskId);
-          // Navigate to task detail or task list
-          router.push('/(app)');
+          router.push(`/(app)/task/${taskId}`);
         });
 
         return () => {
