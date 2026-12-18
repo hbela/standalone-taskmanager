@@ -283,7 +283,7 @@ export default function DashboardScreen() {
                                />
                             </View>
                          ) : (
-                             <Text style={{ textAlign: 'center', margin: 20 }}>No monthly data available</Text>
+                             <Text style={{ textAlign: 'center', margin: 20 }}>{t('dashboard.noMonthlyData')}</Text>
                          )}
                      </Card.Content>
                  </Card>
