@@ -29,7 +29,7 @@ export default function ReminderSettings() {
             <List.Item
               title={t('settings.exactAlarms')}
               description={t('settings.exactAlarmsDescription')}
-              descriptionNumberOfLines={4}
+              descriptionNumberOfLines={8}
               left={props => <List.Icon {...props} icon="alarm" />}
               right={props => <List.Icon {...props} icon="chevron-right" />}
               onPress={() => openExactAlarmSettings(packageName)}
@@ -39,7 +39,7 @@ export default function ReminderSettings() {
             <List.Item
               title={t('settings.autostart')}
               description={t('settings.autostartDescription', { app: Constants.expoConfig?.name })}
-              descriptionNumberOfLines={4}
+              descriptionNumberOfLines={8}
               left={props => <List.Icon {...props} icon="power" />}
               right={props => <List.Icon {...props} icon="chevron-right" />}
               onPress={openAutostartSettings}
