@@ -58,6 +58,8 @@ export default function AmountInput({
     <TextInput
       mode="outlined"
       label={label}
+      // Paper needs the value to keep the label above the amount after blur
+      value={text}
       error={error}
       disabled={disabled}
       style={[{ flex: 1 }, style]}
