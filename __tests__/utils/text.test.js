@@ -1,3 +1,5 @@
+/* global describe, expect, it */
+
 import { capitalizeFirst } from '../../utils/text';
 
 describe('capitalizeFirst', () => {

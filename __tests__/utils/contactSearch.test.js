@@ -1,3 +1,5 @@
+/* global describe, expect, it */
+
 import { contactMatchesQuery } from '../../utils/contactSearch';
 
 const anna = {
