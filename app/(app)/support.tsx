@@ -4,7 +4,7 @@ import { Spacing } from '@/constants/theme';
 import { usePurchase } from '@/hooks/usePurchase';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useFocusEffect, useRouter } from 'expo-router';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import {
   Appbar,
@@ -34,6 +34,7 @@ export default function SupportScreen() {
     isLoading,
     isPurchasing,
     isSupporter,
+    completedPurchases,
     error,
     purchase,
     restore,
@@ -41,6 +42,16 @@ export default function SupportScreen() {
 
   const [snackbarVisible, setSnackbarVisible] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState('');
+
+  // The store reports the result after the request returns, so only thank the
+  // user once a purchase has really completed (not when it was cancelled).
+  useEffect(() => {
+    if (completedPurchases > 0) {
+      setSnackbarMessage(t('support.thankYouSnackbar'));
+      setSnackbarVisible(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [completedPurchases]);
 
   /** Get display price from store products or localized fallback */
   const getProductDisplay = (productId: IAPProductId) => {
@@ -68,13 +79,6 @@ export default function SupportScreen() {
     }
 
     await purchase(productId);
-
-    // If purchase succeeds, the hook sets isSupporter = true
-    // We show the snackbar in the next render via useEffect-like check
-    if (!error) {
-      setSnackbarMessage(t('support.thankYouSnackbar'));
-      setSnackbarVisible(true);
-    }
   };
 
   const handleRestore = async () => {
