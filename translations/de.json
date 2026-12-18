@@ -1,6 +1,14 @@
 {
     "locale": "de",
     "welcome": "Willkommen",
+    "tabs": {
+        "tasks": "Aufgaben",
+        "calendar": "Kalender",
+        "create": "Neu",
+        "dashboard": "Übersicht",
+        "settings": "Optionen",
+        "support": "Kaffee"
+    },
     "tasks": {
         "title": "Meine Aufgaben",
         "create": "Neue Aufgabe hinzufügen",

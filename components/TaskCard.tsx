@@ -71,11 +71,11 @@ export default function TaskCard({
               {task.title}
             </Text>
             <Chip
-              textStyle={{ color: priorityColor, fontSize: 11, lineHeight: 11 }}
+              textStyle={{ color: priorityColor, fontSize: 11, lineHeight: 16 }}
               style={[styles.priorityChip, { backgroundColor: priorityColor + '20', borderColor: priorityColor }]}
               compact
             >
-              {task.priority.toUpperCase()}
+              {t(`tasks.priorities.${task.priority}`).toUpperCase()}
             </Chip>
           </View>
 

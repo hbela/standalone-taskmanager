@@ -1,6 +1,14 @@
 {
     "locale": "en",
     "welcome": "Welcome",
+    "tabs": {
+        "tasks": "Tasks",
+        "calendar": "Calendar",
+        "create": "New",
+        "dashboard": "Dashboard",
+        "settings": "Settings",
+        "support": "Support"
+    },
     "tasks": {
         "title": "My Tasks",
         "create": "Add New Task",
