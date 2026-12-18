@@ -1,4 +1,5 @@
 import { useTranslation } from '@/hooks/useTranslation';
+import { contactMatchesQuery } from '@/utils/contactSearch';
 import { Ionicons } from '@expo/vector-icons';
 import * as Contacts from 'expo-contacts';
 import React, { useState } from 'react';
@@ -80,17 +81,7 @@ export default function ContactSearchButton({
         ],
       });
 
-      // Filter contacts by phone or email
-      const filtered = data.filter((contact) => {
-        const nameMatch = contact.name?.toLowerCase().includes(query.toLowerCase());
-        const phoneMatch = contact.phoneNumbers?.some((phone) =>
-          phone.number?.replace(/\D/g, '').includes(query.replace(/\D/g, ''))
-        );
-        const emailMatch = contact.emails?.some((email) =>
-          email.email?.toLowerCase().includes(query.toLowerCase())
-        );
-        return nameMatch || phoneMatch || emailMatch;
-      });
+      const filtered = data.filter((contact) => contactMatchesQuery(contact, query));
 
       const safeFiltered: Contact[] = filtered.map(c => ({
           id: c.id,

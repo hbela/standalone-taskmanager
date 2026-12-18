@@ -5,6 +5,7 @@ import { DEFAULT_REMINDER_OPTIONS, DEFAULT_REMINDERS, getReminderLabel } from '@
 import { CreateTaskInput, RecurrenceFrequency, TaskPriority, UpdateTaskInput } from '@/types/task';
 import { formatDate, formatTime } from '@/utils/dateFormatter';
 import { getCurrencyForRegion } from '@/utils/localization';
+import { capitalizeFirst } from '@/utils/text';
 import AmountInput from './AmountInput';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -292,7 +293,7 @@ export default function TaskForm({
   // Handle title dictation - replace the title
   const handleTitleDictation = (dictatedText: string) => {
     if (dictatedText.trim()) {
-      setTitle(dictatedText.trim());
+      setTitle(capitalizeFirst(dictatedText.trim()));
       if (errors.title) {
         setErrors({ ...errors, title: undefined });
       }
