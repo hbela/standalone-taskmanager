@@ -125,7 +125,12 @@
         "notifications": "Notifications",
         "about": "À propos",
         "showWelcomeScreen": "Afficher l'écran de bienvenue",
-        "showWelcomeScreenDescription": "Afficher l'écran de bienvenue au démarrage de l'application"
+        "showWelcomeScreenDescription": "Afficher l'écran de bienvenue au démarrage de l'application",
+        "reliableReminders": "Rappels fiables",
+        "exactAlarms": "Alarmes exactes",
+        "exactAlarmsDescription": "Autorisez-les pour que les rappels arrivent à l'heure, et non avec plusieurs minutes de retard",
+        "autostart": "Démarrage automatique",
+        "autostartDescription": "Activez-le pour « %{app} ». Sinon, les rappels ne s'affichent pas quand l'application est fermée"
     },
     "dashboard": {
         "title": "Tableau de bord",

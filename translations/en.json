@@ -125,7 +125,12 @@
         "notifications": "Notifications",
         "about": "About",
         "showWelcomeScreen": "Show Welcome Screen",
-        "showWelcomeScreenDescription": "Display welcome screen on app startup"
+        "showWelcomeScreenDescription": "Display welcome screen on app startup",
+        "reliableReminders": "Reliable reminders",
+        "exactAlarms": "Exact alarms",
+        "exactAlarmsDescription": "Allow this so that reminders arrive on time, not minutes late",
+        "autostart": "Autostart",
+        "autostartDescription": "Turn this on for “%{app}”. Otherwise reminders do not appear when the app is closed"
     },
     "dashboard": {
         "title": "Dashboard",

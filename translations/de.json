@@ -125,7 +125,12 @@
         "notifications": "Benachrichtigungen",
         "about": "Über",
         "showWelcomeScreen": "Willkommensbildschirm anzeigen",
-        "showWelcomeScreenDescription": "Willkommensbildschirm beim App-Start anzeigen"
+        "showWelcomeScreenDescription": "Willkommensbildschirm beim App-Start anzeigen",
+        "reliableReminders": "Zuverlässige Erinnerungen",
+        "exactAlarms": "Genaue Alarme",
+        "exactAlarmsDescription": "Erlauben Sie dies, damit Erinnerungen pünktlich und nicht erst Minuten später ankommen",
+        "autostart": "Autostart",
+        "autostartDescription": "Schalten Sie dies für „%{app}“ ein. Sonst erscheinen keine Erinnerungen, wenn die App geschlossen ist"
     },
     "dashboard": {
         "title": "Übersicht",

@@ -125,7 +125,12 @@
         "darkMode": "Sötét mód",
         "about": "Névjegy",
         "showWelcomeScreen": "Üdvözlő képernyő megjelenítése",
-        "showWelcomeScreenDescription": "Üdvözlő képernyő megjelenítése az alkalmazás indításakor"
+        "showWelcomeScreenDescription": "Üdvözlő képernyő megjelenítése az alkalmazás indításakor",
+        "reliableReminders": "Megbízható emlékeztetők",
+        "exactAlarms": "Pontos riasztások",
+        "exactAlarmsDescription": "Engedélyezze, hogy az emlékeztetők időben érkezzenek, ne percekkel később",
+        "autostart": "Automatikus indítás",
+        "autostartDescription": "Kapcsolja be ennél: „%{app}”. Enélkül az emlékeztetők nem jelennek meg, ha az alkalmazás be van zárva"
     },
     "dashboard": {
         "title": "Vezérlőpult",
