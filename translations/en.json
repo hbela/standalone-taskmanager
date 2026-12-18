@@ -1,6 +1,12 @@
 {
     "locale": "en",
     "welcome": "Welcome",
+    "currencies": {
+        "USD": "US Dollar",
+        "EUR": "Euro",
+        "GBP": "British Pound",
+        "HUF": "Hungarian Forint"
+    },
     "tabs": {
         "tasks": "Tasks",
         "calendar": "Calendar",
@@ -118,6 +124,7 @@
         "about": "About",
         "version": "Version",
         "storage": "Storage",
+        "storageLocal": "On this device",
         "madeWithLove": "Made with ❤️ for productivity",
         "totalBilling": "Total Billing",
         "currentTotalMonthlyExpenses": "Current total monthly expenses:",

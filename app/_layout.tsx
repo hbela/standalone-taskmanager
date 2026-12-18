@@ -8,6 +8,7 @@ import * as Sentry from '@/lib/sentry';
 import { configureErrorHandling, logError, logInfo } from '@/utils/errorHandler';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack, useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
@@ -142,10 +143,11 @@ function RootLayoutNav() {
 }
 
 function InnerRootLayout() {
-    const { theme } = useAppTheme();
+    const { theme, isDark } = useAppTheme();
     
     return (
         <PaperProvider theme={theme}>
+            <StatusBar style={isDark ? 'light' : 'dark'} />
             <LanguageProvider>
                 {/* <ScreenshotProvider> */}
                 <QueryClientProvider client={queryClient}>

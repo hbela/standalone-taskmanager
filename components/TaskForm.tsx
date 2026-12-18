@@ -514,7 +514,7 @@ export default function TaskForm({
                           style={{ marginBottom: 8 }}
                           icon={billCurrency === currency.code ? 'check' : undefined}
                         >
-                          {currency.symbol} {currency.name}
+                          {currency.symbol} {t(`currencies.${currency.code}`)}
                         </Button>
                       ))}
                     </Card.Content>
@@ -662,6 +662,7 @@ export default function TaskForm({
                 <Card mode="elevated" style={{ margin: 0, width: '100%' }}>
                     <Card.Content style={{ padding: 0 }}>
                         <Calendar
+                            firstDay={t('locale') === 'en' ? 0 : 1}
                             current={dueDate ? dueDate.toISOString().split('T')[0] : new Date().toISOString().split('T')[0]}
                             minDate={disallowPastDueDate ? new Date().toISOString().split('T')[0] : undefined}
                             onDayPress={handleCalendarDayPress}

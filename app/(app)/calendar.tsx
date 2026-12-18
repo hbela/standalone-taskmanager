@@ -6,7 +6,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { Task } from '@/types/task';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Calendar, DateData, LocaleConfig } from 'react-native-calendars';
 import {
@@ -66,11 +66,10 @@ export default function CalendarScreen() {
     toLocalISOString(new Date())
   );
 
-  // Set calendar locale based on current language
-  useEffect(() => {
-    const languageCode = t('common.languageCode');
-    LocaleConfig.defaultLocale = languageCode;
-  }, [t]);
+  // Set during render, not in an effect: the calendar reads the locale on its
+  // first render and caches the weekday names
+  const languageCode = t('common.languageCode');
+  LocaleConfig.defaultLocale = languageCode;
 
   // Extract tasks array from response
   const tasks: Task[] = data?.tasks || [];
@@ -204,7 +203,8 @@ export default function CalendarScreen() {
           <Card style={styles.calendarCard} mode="contained">
             <Card.Content style={{ padding: 0, backgroundColor: theme.colors.surface }}>
                 <Calendar
-                    key={`${t('common.languageCode')}-${theme.dark}`}
+                    key={`${languageCode}-${theme.dark}`}
+                    firstDay={languageCode === 'en' ? 0 : 1}
                     current={selectedDate}
                     onDayPress={(day: DateData) => setSelectedDate(day.dateString)}
                     markedDates={markedDates}
