@@ -1,6 +1,14 @@
 {
     "locale": "hu",
     "welcome": "Üdvözöljük",
+    "tabs": {
+        "tasks": "Feladatok",
+        "calendar": "Naptár",
+        "create": "Új",
+        "dashboard": "Áttekintés",
+        "settings": "Beállítás",
+        "support": "Támogatás"
+    },
     "tasks": {
         "title": "Feladataim",
         "create": "Új feladat hozzáadása",

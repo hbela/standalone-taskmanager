@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { CommonActions } from '@react-navigation/native';
 import { Tabs } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
-import { BottomNavigation, useTheme } from 'react-native-paper';
+import { BottomNavigation, Text, useTheme } from 'react-native-paper';
 
 export default function AppLayout() {
   const { t, _key } = useTranslation();
@@ -11,23 +11,23 @@ export default function AppLayout() {
   
   // State for tab titles to force updates
   const [tabTitles, setTabTitles] = useState({
-    tasks: t('tasks.title'),
-    calendar: t('calendar.title'),
-    create: t('tasks.create'),
-    dashboard: t('dashboard.title'),
-    settings: t('settings.title'),
-    support: t('support.title'),
+    tasks: t('tabs.tasks'),
+    calendar: t('tabs.calendar'),
+    create: t('tabs.create'),
+    dashboard: t('tabs.dashboard'),
+    settings: t('tabs.settings'),
+    support: t('tabs.support'),
   });
 
   // Update tab titles when language changes
   useEffect(() => {
     setTabTitles({
-      tasks: t('tasks.title'),
-      calendar: t('calendar.title'),
-      create: t('tasks.create'),
-      dashboard: t('dashboard.title'),
-      settings: t('settings.title'),
-      support: t('support.title'),
+      tasks: t('tabs.tasks'),
+      calendar: t('tabs.calendar'),
+      create: t('tabs.create'),
+      dashboard: t('tabs.dashboard'),
+      settings: t('tabs.settings'),
+      support: t('tabs.support'),
     });
   }, [_key, t]);
 
@@ -121,10 +121,18 @@ export default function AppLayout() {
               }
               return null;
             }}
-            getLabelText={({ route }) => {
-              const { options } = descriptors[route.key];
-              return options.title !== undefined ? options.title : route.name;
-            }}
+            // One line, shrunk to fit: Paper's default label wraps mid-word on narrow tabs
+            renderLabel={({ route, color }) => (
+              <Text
+                variant="labelMedium"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+                style={{ color, textAlign: 'center' }}
+              >
+                {descriptors[route.key].options.title ?? route.name}
+              </Text>
+            )}
             style={{
                position: 'absolute',
                left: 0,

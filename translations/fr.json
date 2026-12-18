@@ -1,6 +1,14 @@
 {
     "locale": "fr",
     "welcome": "Bienvenue",
+    "tabs": {
+        "tasks": "Tâches",
+        "calendar": "Agenda",
+        "create": "Nouveau",
+        "dashboard": "Bilan",
+        "settings": "Réglages",
+        "support": "Soutien"
+    },
     "tasks": {
         "title": "Mes tâches",
         "create": "Ajouter une nouvelle tâche",
