@@ -213,7 +213,7 @@ export default function DashboardScreen() {
                       contentStyle={{ flexDirection: 'row-reverse' }}
                    >
                       {selectedCurrency ? (
-                        CURRENCY_OPTIONS.find(c => c.code === selectedCurrency)?.name || selectedCurrency
+                        t(`currencies.${selectedCurrency}`, { defaultValue: selectedCurrency })
                       ) : t('common.select')}
                    </Button>
                  </View>
@@ -241,7 +241,7 @@ export default function DashboardScreen() {
                                 icon={selectedCurrency === currency.code ? 'check' : undefined}
                                 textColor={!hasData && selectedCurrency !== currency.code ? theme.colors.outline : undefined}
                               >
-                                {currency.symbol} {currency.name}
+                                {currency.symbol} {t(`currencies.${currency.code}`)}
                               </Button>
                             );
                           })}
@@ -283,7 +283,7 @@ export default function DashboardScreen() {
                                />
                             </View>
                          ) : (
-                             <Text style={{ textAlign: 'center', margin: 20 }}>No monthly data available</Text>
+                             <Text style={{ textAlign: 'center', margin: 20 }}>{t('dashboard.noMonthlyData')}</Text>
                          )}
                      </Card.Content>
                  </Card>
@@ -361,7 +361,7 @@ export default function DashboardScreen() {
                     <Divider />
                     <List.Item
                         title={t('dashboard.storage')}
-                        description="Local SQLite Database"
+                        description={t('dashboard.storageLocal')}
                         left={(props) => <List.Icon {...props} icon="database" />}
                     />
                  </Card.Content>

@@ -1,4 +1,5 @@
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import ReminderSettings from '@/components/ReminderSettings';
 import ScreenshotCaptureButton from '@/components/ScreenshotCaptureButton';
 import { Spacing } from '@/constants/theme';
 import { LanguageContext } from '@/context/LanguageContext';
@@ -83,7 +84,7 @@ export default function SettingsScreen() {
             <Card style={styles.card} mode="elevated">
                 <Card.Content style={{ padding: 0 }}>
                     <List.Item
-                        title={isDark ? "Dark Mode" : "Light Mode"}
+                        title={t(isDark ? 'settings.darkMode' : 'settings.lightMode')}
                         left={props => <List.Icon {...props} icon="theme-light-dark" />}
                         right={props => (
                             <IconButton
@@ -115,6 +116,8 @@ export default function SettingsScreen() {
                 </Card.Content>
             </Card>
         </List.Section>
+
+        <ReminderSettings />
 
         <LanguageSwitcher />
         

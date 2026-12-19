@@ -5,6 +5,7 @@ import { DEFAULT_REMINDER_OPTIONS, DEFAULT_REMINDERS, getReminderLabel } from '@
 import { CreateTaskInput, RecurrenceFrequency, TaskPriority, UpdateTaskInput } from '@/types/task';
 import { formatDate, formatTime } from '@/utils/dateFormatter';
 import { getCurrencyForRegion } from '@/utils/localization';
+import { capitalizeFirst } from '@/utils/text';
 import AmountInput from './AmountInput';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -292,7 +293,7 @@ export default function TaskForm({
   // Handle title dictation - replace the title
   const handleTitleDictation = (dictatedText: string) => {
     if (dictatedText.trim()) {
-      setTitle(dictatedText.trim());
+      setTitle(capitalizeFirst(dictatedText.trim()));
       if (errors.title) {
         setErrors({ ...errors, title: undefined });
       }
@@ -514,7 +515,7 @@ export default function TaskForm({
                           style={{ marginBottom: 8 }}
                           icon={billCurrency === currency.code ? 'check' : undefined}
                         >
-                          {currency.symbol} {currency.name}
+                          {currency.symbol} {t(`currencies.${currency.code}`)}
                         </Button>
                       ))}
                     </Card.Content>
@@ -662,6 +663,7 @@ export default function TaskForm({
                 <Card mode="elevated" style={{ margin: 0, width: '100%' }}>
                     <Card.Content style={{ padding: 0 }}>
                         <Calendar
+                            firstDay={t('locale') === 'en' ? 0 : 1}
                             current={dueDate ? dueDate.toISOString().split('T')[0] : new Date().toISOString().split('T')[0]}
                             minDate={disallowPastDueDate ? new Date().toISOString().split('T')[0] : undefined}
                             onDayPress={handleCalendarDayPress}

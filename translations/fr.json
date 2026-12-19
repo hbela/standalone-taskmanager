@@ -1,6 +1,32 @@
 {
     "locale": "fr",
     "welcome": "Bienvenue",
+    "currencies": {
+        "USD": "Dollar américain",
+        "EUR": "Euro",
+        "GBP": "Livre sterling",
+        "HUF": "Forint hongrois"
+    },
+    "notifications": {
+        "due5min": "⏰ À faire dans 5 minutes !",
+        "due15min": "⏰ À faire dans 15 minutes !",
+        "due30min": "⏰ À faire dans 30 minutes !",
+        "due1hour": "⏰ À faire dans 1 heure !",
+        "due2hours": "📋 À faire dans 2 heures",
+        "due12hours": "📋 À faire dans 12 heures",
+        "dueTomorrow": "📋 À faire demain",
+        "dueInDays": "📋 À faire dans %{count} jours",
+        "dailyTitle": "📋 Vos tâches du jour",
+        "dailyBody": "Consultez vos tâches du jour"
+    },
+    "tabs": {
+        "tasks": "Tâches",
+        "calendar": "Agenda",
+        "create": "Nouveau",
+        "dashboard": "Bilan",
+        "settings": "Réglages",
+        "support": "Soutien"
+    },
     "tasks": {
         "title": "Mes tâches",
         "create": "Ajouter une nouvelle tâche",
@@ -94,10 +120,17 @@
         "language": "Langue",
         "profile": "Profil",
         "appearance": "Apparence",
+        "lightMode": "Mode clair",
+        "darkMode": "Mode sombre",
         "notifications": "Notifications",
         "about": "À propos",
         "showWelcomeScreen": "Afficher l'écran de bienvenue",
-        "showWelcomeScreenDescription": "Afficher l'écran de bienvenue au démarrage de l'application"
+        "showWelcomeScreenDescription": "Afficher l'écran de bienvenue au démarrage de l'application",
+        "reliableReminders": "Rappels fiables",
+        "exactAlarms": "Alarmes exactes",
+        "exactAlarmsDescription": "Autorisez-les pour que les rappels arrivent à l'heure, et non avec plusieurs minutes de retard",
+        "autostart": "Démarrage automatique",
+        "autostartDescription": "Activez-le pour « %{app} ». Sinon, les rappels ne s'affichent pas quand l'application est fermée"
     },
     "dashboard": {
         "title": "Tableau de bord",
@@ -110,6 +143,8 @@
         "about": "À propos",
         "version": "Version",
         "storage": "Stockage",
+        "storageLocal": "Sur cet appareil",
+        "noMonthlyData": "Aucune donnée mensuelle disponible",
         "madeWithLove": "Fait avec ❤️ pour la productivité",
         "totalBilling": "Facturation Totale",
         "currentTotalMonthlyExpenses": "Dépenses mensuelles totales actuelles :",
@@ -177,6 +212,7 @@
     "common": {
         "locale": "fr-FR",
         "languageCode": "fr",
+        "select": "Sélectionner",
         "save": "Enregistrer",
         "cancel": "Annuler",
         "delete": "Supprimer",

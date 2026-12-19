@@ -56,7 +56,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     'expo-secure-store',
-    'expo-notifications',
+    [
+      'expo-notifications',
+      {
+        icon: './assets/images/icons/notification-icon.png',
+        color: '#7845AC',
+      },
+    ],
     '@react-native-community/datetimepicker',
     [
       'expo-contacts',
