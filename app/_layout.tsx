@@ -3,8 +3,8 @@ import LoadingSpinner from '@/components/LoadingSpinner';
 import { LanguageProvider } from '@/context/LanguageContext';
 // import { ScreenshotProvider } from '@/context/ScreenshotContext';
 import { ThemeProvider, useAppTheme } from '@/context/ThemeContext';
+import { initCrashReporting } from '@/lib/crashReporting';
 import { initializeDatabase } from '@/lib/database';
-import * as Sentry from '@/lib/sentry';
 import { configureErrorHandling, logError, logInfo } from '@/utils/errorHandler';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
@@ -13,28 +13,7 @@ import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
 
-Sentry.init({
-  dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
-
-  // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-  // We recommend adjusting this value in production.
-  tracesSampleRate: 1.0,
-
-  // Adds more context data to events (IP address, cookies, user, etc.)
-  // For more information, visit: https://docs.sentry.io/platforms/react-native/data-management/data-collected/
-  sendDefaultPii: true,
-
-  // Enable Logs
-  enableLogs: true,
-
-  // Configure Session Replay
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1,
-  integrations: [Sentry.mobileReplayIntegration(), Sentry.feedbackIntegration()],
-
-  // uncomment the line below to enable Spotlight (https://spotlightjs.com)
-  // spotlight: __DEV__,
-});
+initCrashReporting();
 
 // Configure error handling (disables console logs in production)
 configureErrorHandling();
@@ -133,7 +112,7 @@ function InnerRootLayout() {
     );
 }
 
-export default Sentry.wrap(function RootLayout() {
+export default function RootLayout() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
@@ -141,4 +120,4 @@ export default Sentry.wrap(function RootLayout() {
       </ThemeProvider>
     </ErrorBoundary>
   );
-});
+}

@@ -1,5 +1,9 @@
 # Vexo & Sentry: Implementation Guide for Task Manager App
 
+> **Superseded on December 19, 2026.** The app uses Firebase Crashlytics for crash reports
+> (`lib/crashReporting.ts`) and no analytics, because the support screen promises "No tracking".
+> The guide below is kept only as history.
+
 **Date:** February 10, 2026  
 **Purpose:** Step-by-step guide to implement both Vexo and Sentry in your Task Manager app
 

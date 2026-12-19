@@ -84,7 +84,7 @@ The App may offer paid features through in-app purchases ("IAPs") processed by *
 
 The App requests device permissions (notifications, exact alarms, contacts, microphone, speech recognition) to provide specific features described in the Privacy Policy. You may revoke any permission at any time in your device settings.
 
-The App integrates with third-party services, including Google Sign-In, Firebase, Google Drive, Sentry, Google Play Billing, the Apple App Store, and Expo. Use of those services is also subject to their own terms and privacy policies. We are not responsible for the availability, content, or practices of third-party services.
+The App integrates with third-party services, including Google Sign-In, Firebase, Google Drive, Google Play Billing, the Apple App Store, and Expo. Use of those services is also subject to their own terms and privacy policies. We are not responsible for the availability, content, or practices of third-party services.
 
 ---
 

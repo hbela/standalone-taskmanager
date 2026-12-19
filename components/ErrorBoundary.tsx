@@ -4,8 +4,8 @@
  * Prevents the entire app from crashing due to component errors
  */
 
+import { reportError } from '@/lib/crashReporting';
 import { isDevelopment, logError } from '@/utils/errorHandler';
-import * as Sentry from '@/lib/sentry';
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -62,11 +62,7 @@ class ErrorBoundary extends Component<Props, State> {
       this.props.onError(error, errorInfo);
     }
 
-    // In production, you would send this to an error tracking service like:
-    // - Sentry
-    // - Firebase Crashlytics
-    // - LogRocket
-    Sentry.captureException(error);
+    reportError(error);
   }
 
   handleRetry = (): void => {
