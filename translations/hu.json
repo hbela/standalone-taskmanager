@@ -1,6 +1,32 @@
 {
     "locale": "hu",
     "welcome": "Üdvözöljük",
+    "currencies": {
+        "USD": "Amerikai dollár",
+        "EUR": "Euró",
+        "GBP": "Angol font",
+        "HUF": "Magyar forint"
+    },
+    "notifications": {
+        "due5min": "⏰ 5 perc múlva esedékes!",
+        "due15min": "⏰ 15 perc múlva esedékes!",
+        "due30min": "⏰ 30 perc múlva esedékes!",
+        "due1hour": "⏰ 1 óra múlva esedékes!",
+        "due2hours": "📋 2 óra múlva esedékes",
+        "due12hours": "📋 12 óra múlva esedékes",
+        "dueTomorrow": "📋 Holnap esedékes",
+        "dueInDays": "📋 %{count} nap múlva esedékes",
+        "dailyTitle": "📋 Mai feladatok",
+        "dailyBody": "Nézze meg a mai feladatait"
+    },
+    "tabs": {
+        "tasks": "Feladatok",
+        "calendar": "Naptár",
+        "create": "Új",
+        "dashboard": "Áttekintés",
+        "settings": "Beállítás",
+        "support": "Támogatás"
+    },
     "tasks": {
         "title": "Feladataim",
         "create": "Új feladat hozzáadása",
@@ -95,9 +121,16 @@
         "profile": "Profil",
         "notifications": "Értesítések",
         "appearance": "Megjelenés",
+        "lightMode": "Világos mód",
+        "darkMode": "Sötét mód",
         "about": "Névjegy",
         "showWelcomeScreen": "Üdvözlő képernyő megjelenítése",
-        "showWelcomeScreenDescription": "Üdvözlő képernyő megjelenítése az alkalmazás indításakor"
+        "showWelcomeScreenDescription": "Üdvözlő képernyő megjelenítése az alkalmazás indításakor",
+        "reliableReminders": "Megbízható emlékeztetők",
+        "exactAlarms": "Pontos riasztások",
+        "exactAlarmsDescription": "Engedélyezze, hogy az emlékeztetők időben érkezzenek, ne percekkel később",
+        "autostart": "Automatikus indítás",
+        "autostartDescription": "Kapcsolja be ennél: „%{app}”. Enélkül az emlékeztetők nem jelennek meg, ha az alkalmazás be van zárva"
     },
     "dashboard": {
         "title": "Vezérlőpult",
@@ -110,6 +143,8 @@
         "about": "Névjegy",
         "version": "Verzió",
         "storage": "Tárhely",
+        "storageLocal": "Ezen az eszközön",
+        "noMonthlyData": "Nincs havi adat",
         "madeWithLove": "Szeretettel készült a produktivitásért ❤️",
         "totalBilling": "Számlák Összege",
         "currentTotalMonthlyExpenses": "Aktuális havi összes kiadás:",
@@ -177,6 +212,7 @@
     "common": {
         "locale": "hu-HU",
         "languageCode": "hu",
+        "select": "Válasszon",
         "save": "Mentés",
         "cancel": "Mégse",
         "delete": "Törlés",

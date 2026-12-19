@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { logError, logInfo } from '@/utils/errorHandler';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
@@ -108,22 +109,14 @@ export async function scheduleTaskReminders(task: Task): Promise<string[]> {
  * Get a human-readable notification title based on minutes before due date
  */
 function getNotificationTitle(minutesBefore: number): string {
-  if (minutesBefore <= 5) {
-    return '⏰ Task due in 5 minutes!';
-  } else if (minutesBefore <= 15) {
-    return '⏰ Task due in 15 minutes!';
-  } else if (minutesBefore <= 30) {
-    return '⏰ Task due in 30 minutes!';
-  } else if (minutesBefore <= 60) {
-    return '⏰ Task due in 1 hour!';
-  } else if (minutesBefore <= 120) {
-    return '📋 Task due in 2 hours';
-  } else if (minutesBefore <= 1440) {
-    return '📋 Task due tomorrow';
-  } else {
-    const days = Math.floor(minutesBefore / 1440);
-    return `📋 Task due in ${days} day${days !== 1 ? 's' : ''}`;
-  }
+  if (minutesBefore <= 5) return i18n.t('notifications.due5min');
+  if (minutesBefore <= 15) return i18n.t('notifications.due15min');
+  if (minutesBefore <= 30) return i18n.t('notifications.due30min');
+  if (minutesBefore <= 60) return i18n.t('notifications.due1hour');
+  if (minutesBefore <= 120) return i18n.t('notifications.due2hours');
+  if (minutesBefore <= 720) return i18n.t('notifications.due12hours');
+  if (minutesBefore <= 1440) return i18n.t('notifications.dueTomorrow');
+  return i18n.t('notifications.dueInDays', { count: Math.floor(minutesBefore / 1440) });
 }
 
 /**
@@ -165,8 +158,8 @@ export async function scheduleDailySummary(hour: number = 9) {
     // Schedule new daily summary
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: '📋 Your Daily Tasks',
-        body: 'Check your tasks for today',
+        title: i18n.t('notifications.dailyTitle'),
+        body: i18n.t('notifications.dailyBody'),
         data: { type: 'daily-summary', url: '/' },
         sound: 'default',
       },

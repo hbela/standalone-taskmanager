@@ -7,7 +7,8 @@ import { initializeDatabase } from '@/lib/database';
 import * as Sentry from '@/lib/sentry';
 import { configureErrorHandling, logError, logInfo } from '@/utils/errorHandler';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Stack, useRouter } from 'expo-router';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
@@ -51,7 +52,6 @@ const queryClient = new QueryClient({
 
 function RootLayoutNav() {
   const [isInitialized, setIsInitialized] = useState(false);
-  const router = useRouter();
 
   // Initialize database
   useEffect(() => {
@@ -104,31 +104,6 @@ function RootLayoutNav() {
     }
   }, [isInitialized]);
 
-  // Handle notification taps
-  useEffect(() => {
-    const setupNotificationHandler = async () => {
-      try {
-        const { notificationService } = await import('@/lib/notifications');
-        
-        const subscription = notificationService.setupNotificationListener((taskId) => {
-          logInfo('Notifications', 'Notification tapped for task:', taskId);
-          // Navigate to task detail or task list
-          router.push('/(app)');
-        });
-
-        return () => {
-          subscription.remove();
-        };
-      } catch (error) {
-        logError('Notifications', error);
-      }
-    };
-
-    if (isInitialized) {
-      setupNotificationHandler();
-    }
-  }, [router, isInitialized]);
-
   if (!isInitialized) {
     return <LoadingSpinner message="Initializing app..." />;
   }
@@ -142,10 +117,11 @@ function RootLayoutNav() {
 }
 
 function InnerRootLayout() {
-    const { theme } = useAppTheme();
+    const { theme, isDark } = useAppTheme();
     
     return (
         <PaperProvider theme={theme}>
+            <StatusBar style={isDark ? 'light' : 'dark'} />
             <LanguageProvider>
                 {/* <ScreenshotProvider> */}
                 <QueryClientProvider client={queryClient}>
