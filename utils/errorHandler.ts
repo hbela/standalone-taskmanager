@@ -25,8 +25,8 @@ export function logError(context: string, error: unknown): void {
       console.error('Stack:', error.stack);
     }
   }
-  // In production, you could send to error tracking service here
-  // e.g., Sentry, Firebase Crashlytics, etc.
+  // Handled errors are not sent anywhere: Crashlytics gets only crashes and unexpected errors
+  // (see lib/crashReporting.ts).
 }
 
 /**

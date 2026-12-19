@@ -83,6 +83,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-font',
     '@react-native-firebase/app',
     '@react-native-firebase/auth',
+    '@react-native-firebase/crashlytics',
     [
       '@react-native-google-signin/google-signin',
       {
@@ -92,14 +93,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'react-native-iap',
     'expo-build-properties',
-    [
-      '@sentry/react-native/expo',
-      {
-        url: 'https://sentry.io/',
-        project: 'taskmanager',
-        organization: 'elyscom',
-      },
-    ],
   ],
   experiments: {
     typedRoutes: true,
