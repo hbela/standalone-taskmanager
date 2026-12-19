@@ -8,16 +8,15 @@ import { logError, logInfo } from '@/utils/errorHandler';
 import {
   initConnection,
   endConnection,
-  getProducts,
+  fetchProducts as fetchStoreProducts,
   requestPurchase,
   finishTransaction,
   getAvailablePurchases,
   purchaseUpdatedListener,
   purchaseErrorListener,
-  type ProductPurchase,
   type Product,
+  type Purchase,
   type PurchaseError,
-  type Subscription,
 } from 'react-native-iap';
 
 let purchaseUpdateSubscription: ReturnType<typeof purchaseUpdatedListener> | null = null;
@@ -66,9 +65,11 @@ export async function fetchProducts(): Promise<Product[]> {
   if (!IAP_AVAILABLE) return [];
 
   try {
-    const products = await getProducts({
+    // 'in-app' only returns one-time products, never subscriptions
+    const products = ((await fetchStoreProducts({
       skus: [...IAP_PRODUCT_IDS],
-    });
+      type: 'in-app',
+    })) ?? []) as Product[];
     logInfo('IAP', `Fetched ${products.length} products`);
     return products;
   } catch (error) {
@@ -86,7 +87,13 @@ export async function purchaseProduct(productId: string): Promise<void> {
   }
 
   try {
-    await requestPurchase({ skus: [productId] });
+    await requestPurchase({
+      request: {
+        google: { skus: [productId] },
+        apple: { sku: productId },
+      },
+      type: 'in-app',
+    });
   } catch (error) {
     logError('IAP', error);
     throw error;
@@ -97,7 +104,7 @@ export async function purchaseProduct(productId: string): Promise<void> {
  * Acknowledge/consume a completed purchase
  */
 export async function acknowledgePurchase(
-  purchase: ProductPurchase,
+  purchase: Purchase,
 ): Promise<void> {
   try {
     await finishTransaction({ purchase, isConsumable: true });
@@ -111,7 +118,7 @@ export async function acknowledgePurchase(
 /**
  * Restore previously made purchases
  */
-export async function restorePurchases(): Promise<ProductPurchase[]> {
+export async function restorePurchases(): Promise<Purchase[]> {
   if (!IAP_AVAILABLE) return [];
 
   try {
@@ -128,7 +135,7 @@ export async function restorePurchases(): Promise<ProductPurchase[]> {
  * Set up purchase update and error listeners
  */
 export function setupPurchaseListeners(
-  onPurchaseUpdate: (purchase: ProductPurchase) => void,
+  onPurchaseUpdate: (purchase: Purchase) => void,
   onPurchaseError: (error: PurchaseError) => void,
 ): void {
   // Remove any existing listeners

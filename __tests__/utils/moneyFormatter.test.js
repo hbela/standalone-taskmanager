@@ -21,8 +21,10 @@ describe('moneyFormatter', () => {
       expect(decimalsFor(currency)).toBe(2);
     });
 
-    it('uses space thousands separator and comma decimals for EUR', () => {
-      expect(getInputFormat('en', 'EUR')).toEqual({ delimiter: ' ', separator: ',' });
+    it('uses dot decimals for EUR in English and comma decimals elsewhere', () => {
+      expect(getInputFormat('en', 'EUR')).toEqual({ delimiter: ' ', separator: '.' });
+      expect(getInputFormat('en-GB', 'EUR')).toEqual({ delimiter: ' ', separator: '.' });
+      expect(getInputFormat('hu', 'EUR')).toEqual({ delimiter: ' ', separator: ',' });
       expect(decimalsFor('EUR')).toBe(2);
     });
   });
@@ -31,7 +33,8 @@ describe('moneyFormatter', () => {
     it('formats input values with space thousands separators', () => {
       expect(formatMoneyInputValue(120000.2, 'en', 'USD')).toBe('120 000.20');
       expect(formatMoneyInputValue(120000.2, 'en', 'GBP')).toBe('120 000.20');
-      expect(formatMoneyInputValue(120000.2, 'en', 'EUR')).toBe('120 000,20');
+      expect(formatMoneyInputValue(120000.2, 'en', 'EUR')).toBe('120 000.20');
+      expect(formatMoneyInputValue(120000.2, 'de', 'EUR')).toBe('120 000,20');
       expect(formatMoneyInputValue(120000.2, 'en', 'HUF')).toBe('120 000');
     });
   });
@@ -48,11 +51,21 @@ describe('moneyFormatter', () => {
       expect(parseMoneyInput('12,34', 'hu', currency)).toBe(1234);
     });
 
-    it('parses comma decimals and space thousands for EUR', () => {
-      expect(parseMoneyInput('120 000,20', 'en', 'EUR')).toBe(120000.2);
-      expect(sanitizeMoneyInput('120000,20', 'en', 'EUR')).toBe('120 000,20');
-      expect(sanitizeMoneyInput('12.34', 'en', 'EUR')).toBe('12,34');
-      expect(parseMoneyInput('12.34', 'en', 'EUR')).toBe(12.34);
+    it.each([
+      ['en', '.'],
+      ['hu', ','],
+      ['fr', ','],
+      ['de', ','],
+    ])('accepts a typed dot or comma for EUR in %s', (lang, separator) => {
+      expect(parseMoneyInput('120 000,20', lang, 'EUR')).toBe(120000.2);
+      expect(parseMoneyInput('120 000.20', lang, 'EUR')).toBe(120000.2);
+      expect(sanitizeMoneyInput('12,34', lang, 'EUR')).toBe(`12${separator}34`);
+      expect(sanitizeMoneyInput('12.34', lang, 'EUR')).toBe(`12${separator}34`);
+    });
+
+    it('accepts a typed dot for other currencies in comma languages', () => {
+      expect(parseMoneyInput('12.34', 'hu', 'CHF')).toBe(12.34);
+      expect(parseMoneyInput('12.34', 'fr', 'CHF')).toBe(12.34);
     });
 
     it('keeps HUF as whole grouped units', () => {
@@ -76,8 +89,13 @@ describe('moneyFormatter', () => {
       expect(formatMoney(120000.2, 'en', 'GBP')).toBe('\u00a3120 000.20');
     });
 
-    it('formats EUR with space thousands separator and comma decimals', () => {
-      expect(formatMoney(120000.2, 'en', 'EUR')).toBe('\u20ac120 000,20');
+    it('formats EUR with dot decimals in English', () => {
+      expect(formatMoney(192.3, 'en', 'EUR')).toBe('\u20ac192.30');
+      expect(formatMoney(120000.2, 'en', 'EUR')).toBe('\u20ac120 000.20');
+    });
+
+    it.each(['hu', 'fr', 'de'])('formats EUR with comma decimals in %s', (lang) => {
+      expect(formatMoney(120000.2, lang, 'EUR')).toBe('\u20ac120 000,20');
     });
 
     it('formats HUF with space thousands separator and no decimals', () => {
