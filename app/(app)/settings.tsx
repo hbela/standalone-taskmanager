@@ -6,7 +6,7 @@ import { LanguageContext } from '@/context/LanguageContext';
 // import { DEVICE_DIMENSIONS, DeviceType, useScreenshot } from '@/context/ScreenshotContext';
 import { useAppTheme } from '@/context/ThemeContext';
 import { useTranslation } from '@/hooks/useTranslation';
-import * as Sentry from '@/lib/sentry';
+import { sendTestCrash } from '@/lib/crashReporting';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import React, { useContext, useEffect, useState } from 'react';
@@ -14,7 +14,6 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { Appbar, Avatar, Button, Card, IconButton, List, Switch, Text, useTheme } from 'react-native-paper';
 
 const WELCOME_SHOWN_KEY = '@task_manager_welcome_shown';
-const SHOW_SENTRY_ERROR_TRIGGER = false;
 // Demo-data and notification tools: dev builds and EAS preview builds only (eas.json sets the variant).
 const SHOW_DEMO_TOOLS = __DEV__ || process.env.EXPO_PUBLIC_APP_VARIANT === 'preview';
 
@@ -65,10 +64,6 @@ export default function SettingsScreen() {
     } catch (error) {
       console.error('Error saving welcome preference:', error);
     }
-  };
-
-  const handleTriggerSentryError = () => {
-    Sentry.captureException(new Error("Test error from Task Manager Settings"));
   };
 
   return (
@@ -220,14 +215,14 @@ export default function SettingsScreen() {
                             Demo Tools
                         </Button>
                     )}
-                    {SHOW_SENTRY_ERROR_TRIGGER && (
+                    {SHOW_DEMO_TOOLS && (
                         <Button 
                             mode="contained" 
                             buttonColor="#EF4444"
                             icon="alert" 
-                            onPress={handleTriggerSentryError}
+                            onPress={sendTestCrash}
                         >
-                            Trigger Sentry Error
+                            Send Test Crash
                         </Button>
                     )}
                 </Card.Content>

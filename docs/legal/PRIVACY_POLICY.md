@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Effective Date:** May 16, 2026
-**Last Updated:** May 16, 2026
+**Last Updated:** December 19, 2026
 
 This Privacy Policy describes how Elyscom ("we", "us", or "our") collects, uses, and discloses information about you when you use the Standalone Task Manager mobile application (the "App"). By installing or using the App, you agree to the terms of this Privacy Policy.
 
@@ -33,7 +33,7 @@ We aim to collect only what is necessary to provide and improve the App.
 
 ### 2.2 Information collected automatically
 
-- **Device and diagnostic data.** Through Sentry, we collect crash reports and error diagnostics, which may include device model, operating system version, app version, locale, and a stack trace of the error. We do not intentionally collect personal content as part of these reports.
+- **Device and diagnostic data.** Through Firebase Crashlytics, we collect crash reports and error diagnostics, which may include device model, operating system version, app version, the state of the device at the time of the error, and a stack trace of the error. Crashlytics also uses random installation identifiers and basic session information (such as when the App was opened and the type of network connection) to show how many installations are affected. We do not attach your name, email address, or task content to these reports, and we do not use Google Analytics in the App.
 - **Locale and timezone.** Used to format dates, times, and currency, and to schedule reminders correctly.
 - **In-app purchase status.** Through `react-native-iap`, we receive purchase receipts and entitlement status from Google Play or the Apple App Store to confirm purchases and unlock features.
 
@@ -82,7 +82,7 @@ We do not use your task content for advertising, profiling, or training machine 
 - **On your device.** Task data, preferences, and authentication tokens are stored locally using SQLite, AsyncStorage, and Expo SecureStore.
 - **Firebase Authentication.** Your Google account identity is handled by Google's Firebase service.
 - **Google Drive (optional).** If you choose to export or back up your data to Google Drive, the resulting files are stored in your own Google Drive account under your control. We do not retain a copy of those exports.
-- **Sentry (Elyscom organization, project "taskmanager").** Crash and error reports are stored by Sentry on our behalf.
+- **Firebase Crashlytics.** Crash and error reports are stored by Google's Firebase service on our behalf.
 
 We rely on the security measures of these providers (encryption in transit and at rest) and on the device's own protections for locally stored data.
 
@@ -96,7 +96,7 @@ The App integrates with the following third-party services. Each service has its
 |---|---|---|
 | Google Sign-In / Firebase Authentication | Authentication | https://policies.google.com/privacy |
 | Google Drive | Optional user-initiated export/backup | https://policies.google.com/privacy |
-| Sentry | Crash and error reporting | https://sentry.io/privacy/ |
+| Firebase Crashlytics | Crash and error reporting | https://firebase.google.com/support/privacy |
 | Google Play Billing | In-app purchases on Android | https://policies.google.com/privacy |
 | Apple App Store (StoreKit) | In-app purchases on iOS | https://www.apple.com/legal/privacy/ |
 | Expo / Expo Application Services | Build, update, and notification infrastructure | https://expo.dev/privacy |
@@ -119,7 +119,7 @@ We do not sell or rent your personal information. We may share information only:
 
 - **On-device data** is kept until you delete it from the App or uninstall the App.
 - **Authentication data** held by Firebase is retained as long as your account is active.
-- **Sentry crash reports** are retained according to Sentry's default retention period (typically 90 days) and then deleted.
+- **Crash reports** are kept by Firebase Crashlytics for 90 days, after which Google starts removing them from its systems.
 - **Purchase records** are retained as long as required by tax and accounting laws.
 
 You can ask us to delete your data at any time (see Section 9).
@@ -156,7 +156,7 @@ You can also delete most of your data directly:
 
 ## 10. International Data Transfers
 
-Our third-party providers (Google, Sentry, Apple, Expo) may process data in countries other than your own, including the United States. Where required, those providers rely on appropriate safeguards such as Standard Contractual Clauses.
+Our third-party providers (Google, Apple, Expo) may process data in countries other than your own, including the United States. Where required, those providers rely on appropriate safeguards such as Standard Contractual Clauses.
 
 ---
 
