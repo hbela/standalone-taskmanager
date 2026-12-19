@@ -23,14 +23,20 @@ export function decimalsFor(currency: string): number {
 }
 
 export function getInputFormat(lang: string, currency?: string): { delimiter: string; separator: string } {
+  const code = lang.slice(0, 2).toLowerCase();
+
   if (currency) {
+    // Euro decimals follow the language: €1.50 in English, €1,50 elsewhere
+    if (currency.toUpperCase() === 'EUR' && code === 'en') {
+      return { delimiter: ' ', separator: '.' };
+    }
+
     const currencyFormat = CURRENCY_INPUT_FORMAT_MAP[currency.toUpperCase()];
     if (currencyFormat) {
       return currencyFormat;
     }
   }
 
-  const code = lang.slice(0, 2).toLowerCase();
   return LOCALE_FORMAT_MAP[code] ?? DEFAULT_FORMAT;
 }
 
@@ -80,22 +86,24 @@ export function formatMoneyInputValue(value: number | null, lang: string, curren
   return `${groupedInteger}${separator}${decimalPart.slice(0, decimals)}`;
 }
 
-export function formatMoney(amount: number, _lang: string, currency: string): string {
+export function formatMoney(amount: number, lang: string, currency: string): string {
   const upper = currency.toUpperCase();
   const decimals = decimalsFor(upper);
-  const { delimiter, separator } = getInputFormat('', upper);
+  const { delimiter, separator } = getInputFormat(lang, upper);
+  // formatCurrency always uses the currency's own separator, whatever the language
+  const { separator: packageSeparator } = getInputFormat('', upper);
   const amountToFormat = decimals === 0 ? Math.round(amount) : amount;
   const [formatted] = formatCurrency({ amount: amountToFormat, code: upper });
   const withoutDecimals = decimals === 0 ? trimZeroDecimalCurrency(formatted) : formatted;
-  const withoutPackageThousands = stripThousandsSeparators(withoutDecimals, separator);
-  const numberPattern = decimals === 0 ? /\d+/ : new RegExp(`\\d+(?:\\${separator}\\d+)?`);
+  const withoutPackageThousands = stripThousandsSeparators(withoutDecimals, packageSeparator);
+  const numberPattern = decimals === 0 ? /\d+/ : new RegExp(`\\d+(?:\\${packageSeparator}\\d+)?`);
 
   return withoutPackageThousands.replace(numberPattern, (value) => {
     if (decimals === 0) {
       return groupIntegerPart(value, delimiter);
     }
 
-    const [integerPart, decimalPart] = value.split(separator);
+    const [integerPart, decimalPart] = value.split(packageSeparator);
     const groupedInteger = groupIntegerPart(integerPart, delimiter);
     return decimalPart === undefined ? groupedInteger : `${groupedInteger}${separator}${decimalPart}`;
   });
@@ -104,6 +112,8 @@ export function formatMoney(amount: number, _lang: string, currency: string): st
 export function sanitizeMoneyInput(text: string, lang: string, currency: string): string {
   const { delimiter, separator } = getInputFormat(lang, currency);
   const decimals = decimalsFor(currency);
+  // Accept either decimal sign when typing, so that "12,34" never becomes 1234
+  const acceptsBothSeparators = separator === ',' || currency.toUpperCase() === 'EUR';
   let sanitized = '';
   let hasSeparator = false;
 
@@ -121,7 +131,7 @@ export function sanitizeMoneyInput(text: string, lang: string, currency: string)
       break;
     }
 
-    if (decimals > 0 && !hasSeparator && (char === separator || (separator === ',' && char === '.'))) {
+    if (decimals > 0 && !hasSeparator && (char === separator || (acceptsBothSeparators && (char === '.' || char === ',')))) {
       sanitized += separator;
       hasSeparator = true;
     }

@@ -11,6 +11,7 @@ interface UsePurchaseReturn {
   isLoading: boolean;
   isPurchasing: boolean;
   isSupporter: boolean;
+  completedPurchases: number;
   error: string | null;
   purchase: (productId: string) => Promise<void>;
   restore: () => Promise<void>;
@@ -22,6 +23,7 @@ export function usePurchase(): UsePurchaseReturn {
     isLoading: false,
     isPurchasing: false,
     isSupporter: false,
+    completedPurchases: 0,
     error: null,
     purchase: async () => {
       throw new Error('In-app purchases are only available in the native app.');

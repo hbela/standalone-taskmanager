@@ -8,8 +8,8 @@ import { Platform } from 'react-native';
 /** Check if the native IAP module is actually available (not in Expo Go) */
 function isNativeIAPModuleAvailable(): boolean {
   try {
-    const { getProducts } = require('react-native-iap');
-    return typeof getProducts === 'function';
+    const { fetchProducts } = require('react-native-iap');
+    return typeof fetchProducts === 'function';
   } catch {
     return false;
   }

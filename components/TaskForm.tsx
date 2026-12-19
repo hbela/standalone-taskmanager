@@ -681,7 +681,7 @@ export default function TaskForm({
                                 dotColor: theme.colors.primary,
                                 textDayFontSize: 20, // Increased for better readability
                                 textMonthFontSize: 24, // Increased
-                                textDayHeaderFontSize: 18, // Increased
+                                textDayHeaderFontSize: 14, // Larger cuts "Mon" and "Wed" to "…"
                                 textDayFontWeight: '500',
                                 textMonthFontWeight: '600',
                                 textDayHeaderFontWeight: '500',
