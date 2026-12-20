@@ -1,6 +1,7 @@
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+import { configureReminderChannel } from './channel';
 import { registerForPushNotifications } from './push';
 import { cancelTaskReminders, scheduleDailySummary, scheduleTaskReminders } from './scheduler';
 
@@ -91,17 +92,7 @@ export class NotificationService {
    */
   private async configureAndroidChannel(): Promise<void> {
     if (Platform.OS === 'android') {
-      await Notifications.setNotificationChannelAsync('task-reminders', {
-        name: 'Task Reminders',
-        importance: Notifications.AndroidImportance.MAX,
-        vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#007AFF',
-        lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
-        bypassDnd: true, // Bypass Do Not Disturb for important task reminders
-        sound: 'default',
-        enableVibrate: true,
-        showBadge: false, // Consistent with shouldSetBadge: false
-      });
+      await configureReminderChannel();
       console.log('Android notification channel configured');
     }
   }
