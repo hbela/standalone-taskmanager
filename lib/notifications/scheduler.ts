@@ -2,6 +2,7 @@ import i18n from '@/i18n';
 import { logError, logInfo } from '@/utils/errorHandler';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+import { REMINDER_CHANNEL_ID } from './channel';
 
 interface Task {
   id: number;
@@ -86,7 +87,7 @@ export async function scheduleTaskReminders(task: Task): Promise<string[]> {
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,
           date: triggerDate,
-          channelId: 'task-reminders',
+          channelId: REMINDER_CHANNEL_ID,
         },
       });
 
@@ -167,7 +168,7 @@ export async function scheduleDailySummary(hour: number = 9) {
         type: Notifications.SchedulableTriggerInputTypes.DAILY,
         hour,
         minute: 0,
-        channelId: 'task-reminders',
+        channelId: REMINDER_CHANNEL_ID,
       },
     });
 

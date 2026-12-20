@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { REMINDER_CHANNEL_ID } from './channel';
 
 /**
  * Debug utility to check notification status
@@ -56,7 +57,7 @@ export async function sendTestNotification() {
       },
       trigger: {
         seconds: 2, // Send in 2 seconds
-        channelId: 'task-reminders',
+        channelId: REMINDER_CHANNEL_ID,
       },
     });
     
