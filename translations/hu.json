@@ -19,6 +19,12 @@
         "dailyTitle": "📋 Mai feladatok",
         "dailyBody": "Nézze meg a mai feladatait"
     },
+    "exactAlarm": {
+        "title": "Pontos emlékeztetők engedélyezése",
+        "body": "Enélkül az Android akár több perc késéssel is kézbesítheti az emlékeztetőket. A következő képernyőn kapcsolja be az alkalmazásnál az „Ébresztők és emlékeztetők” engedélyt.",
+        "openSettings": "Beállítások megnyitása",
+        "notNow": "Most nem"
+    },
     "tabs": {
         "tasks": "Feladatok",
         "calendar": "Naptár",

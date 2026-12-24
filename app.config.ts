@@ -92,7 +92,30 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     'react-native-iap',
-    'expo-build-properties',
+    [
+      'expo-build-properties',
+      {
+        android: {
+          // R8: shrinks, optimizes and obfuscates release builds (Play's DEX optimization check)
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true,
+          // expo-notifications ships this rule but does not apply it. Without it, R8 strips
+          // NotificationContent.writeObject and renames the stored classes, so scheduling a
+          // reminder fails (NotSerializableException: android.net.Uri) and reminders saved by
+          // older builds could not be read back.
+          extraProguardRules: [
+            '-keep class expo.modules.notifications.** { *; }',
+            '-keepclassmembers class * implements java.io.Serializable {',
+            '    static final long serialVersionUID;',
+            '    private void writeObject(java.io.ObjectOutputStream);',
+            '    private void readObject(java.io.ObjectInputStream);',
+            '    java.lang.Object writeReplace();',
+            '    java.lang.Object readResolve();',
+            '}',
+          ].join('\n'),
+        },
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,

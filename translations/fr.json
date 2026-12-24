@@ -19,6 +19,12 @@
         "dailyTitle": "📋 Vos tâches du jour",
         "dailyBody": "Consultez vos tâches du jour"
     },
+    "exactAlarm": {
+        "title": "Autoriser les rappels précis",
+        "body": "Sans cette autorisation, Android peut envoyer vos rappels avec plusieurs minutes de retard. Sur l’écran suivant, activez « Alarmes et rappels » pour cette application.",
+        "openSettings": "Ouvrir les paramètres",
+        "notNow": "Plus tard"
+    },
     "tabs": {
         "tasks": "Tâches",
         "calendar": "Agenda",

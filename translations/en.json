@@ -19,6 +19,12 @@
         "dailyTitle": "📋 Your Daily Tasks",
         "dailyBody": "Check your tasks for today"
     },
+    "exactAlarm": {
+        "title": "Allow exact reminders",
+        "body": "Without this permission, Android may deliver your reminders several minutes late. On the next screen, turn on \"Alarms & reminders\" for this app.",
+        "openSettings": "Open settings",
+        "notNow": "Not now"
+    },
     "tabs": {
         "tasks": "Tasks",
         "calendar": "Calendar",
