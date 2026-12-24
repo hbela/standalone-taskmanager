@@ -92,7 +92,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     'react-native-iap',
-    'expo-build-properties',
+    [
+      'expo-build-properties',
+      {
+        android: {
+          // R8: shrinks, optimizes and obfuscates release builds (Play's DEX optimization check)
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true,
+        },
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,
