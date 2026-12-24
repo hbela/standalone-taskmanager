@@ -1,3 +1,4 @@
+import ExactAlarmPrompt from '@/components/ExactAlarmPrompt';
 import ReminderTapHandler from '@/components/ReminderTapHandler';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Ionicons } from '@expo/vector-icons';
@@ -78,6 +79,7 @@ export default function AppLayout() {
   return (
     <>
     {Platform.OS !== 'web' && <ReminderTapHandler />}
+    {Platform.OS === 'android' && <ExactAlarmPrompt />}
     <Tabs
       screenOptions={screenOptions}
       tabBar={({ navigation, state, descriptors, insets }) => {

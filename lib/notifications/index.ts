@@ -2,6 +2,7 @@ import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { configureReminderChannel } from './channel';
+import { requestExactAlarmPromptIfNeeded } from './exactAlarm';
 import { registerForPushNotifications } from './push';
 import { cancelTaskReminders, scheduleDailySummary, scheduleTaskReminders } from './scheduler';
 
@@ -112,6 +113,10 @@ export class NotificationService {
     try {
       const notificationIds = await scheduleTaskReminders(task);
       console.log(`Scheduled ${notificationIds.length} reminders for task ${task.id}`);
+      if (notificationIds.length > 0) {
+        // Without "Alarms & reminders" Android delivers them late: ask for it
+        requestExactAlarmPromptIfNeeded();
+      }
       return notificationIds;
     } catch (error) {
       console.error('Failed to schedule task reminders:', error);

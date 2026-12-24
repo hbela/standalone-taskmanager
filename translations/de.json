@@ -19,6 +19,12 @@
         "dailyTitle": "📋 Ihre Aufgaben für heute",
         "dailyBody": "Sehen Sie sich Ihre heutigen Aufgaben an"
     },
+    "exactAlarm": {
+        "title": "Genaue Erinnerungen erlauben",
+        "body": "Ohne diese Berechtigung kann Android Ihre Erinnerungen um mehrere Minuten verspätet zustellen. Aktivieren Sie auf dem nächsten Bildschirm „Wecker und Erinnerungen“ für diese App.",
+        "openSettings": "Einstellungen öffnen",
+        "notNow": "Nicht jetzt"
+    },
     "tabs": {
         "tasks": "Aufgaben",
         "calendar": "Kalender",
