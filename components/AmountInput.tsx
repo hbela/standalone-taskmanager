@@ -37,7 +37,7 @@ export default function AmountInput({
 
   React.useEffect(() => {
     if (precision === 0 && value !== null && !Number.isInteger(value)) {
-      onChangeValue(Math.trunc(value));
+      onChangeValue(Math.round(value));
       return;
     }
 
