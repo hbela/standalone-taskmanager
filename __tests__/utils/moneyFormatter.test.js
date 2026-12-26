@@ -47,8 +47,26 @@ describe('moneyFormatter', () => {
     it.each(['USD', 'GBP'])('parses dot decimals and space thousands for %s', (currency) => {
       expect(parseMoneyInput('120 000.20', 'hu', currency)).toBe(120000.2);
       expect(sanitizeMoneyInput('120000.20', 'hu', currency)).toBe('120 000.20');
-      expect(sanitizeMoneyInput('12,34', 'hu', currency)).toBe('1 234');
-      expect(parseMoneyInput('12,34', 'hu', currency)).toBe(1234);
+    });
+
+    it.each(['en', 'hu', 'fr', 'de'])('accepts a typed dot or comma in %s for every currency with decimals', (lang) => {
+      for (const currency of ['USD', 'GBP', 'EUR', 'CHF', 'PLN']) {
+        expect(parseMoneyInput('12.34', lang, currency)).toBe(12.34);
+        expect(parseMoneyInput('12,34', lang, currency)).toBe(12.34);
+      }
+      expect(sanitizeMoneyInput('12,34', lang, 'USD')).toBe('12.34');
+    });
+
+    it.each(['1,234.56', '1.234,56', '1 234,56', '1\u00a0234,56', '1\u202f234,56'])('accepts pasted %s', (text) => {
+      expect(parseMoneyInput(text, 'en', 'EUR')).toBe(1234.56);
+      expect(parseMoneyInput(text, 'de', 'EUR')).toBe(1234.56);
+      expect(parseMoneyInput(text, 'hu', 'USD')).toBe(1234.56);
+      expect(parseMoneyInput(text, 'hu', 'HUF')).toBe(1234);
+    });
+
+    it('keeps a decimal sign while the user is still typing', () => {
+      expect(sanitizeMoneyInput('12,', 'de', 'EUR')).toBe('12,');
+      expect(sanitizeMoneyInput('12,', 'en', 'USD')).toBe('12.');
     });
 
     it.each([
@@ -100,6 +118,23 @@ describe('moneyFormatter', () => {
 
     it('formats HUF with space thousands separator and no decimals', () => {
       expect(formatMoney(120000.2, 'hu', 'HUF')).toBe('120 000 Ft');
+    });
+
+    it('rounds HUF the same way in lists and in the input field', () => {
+      expect(formatMoney(99.9, 'hu', 'HUF')).toBe('100 Ft');
+      expect(formatMoneyInputValue(99.9, 'hu', 'HUF')).toBe('100');
+    });
+
+    it('formats currencies that are not in the menu with their code', () => {
+      expect(formatMoney(1234.5, 'de', 'CHF')).toBe('1 234,50 CHF');
+      expect(formatMoney(1234.5, 'en', 'CHF')).toBe('1 234.50 CHF');
+      expect(formatMoney(1234.5, 'hu', 'PLN')).toBe('1 234,50 PLN');
+      expect(formatMoney(1234, 'en', 'JPY')).toBe('1 234 JPY');
+    });
+
+    it('puts the minus sign first and never shows a negative zero', () => {
+      expect(formatMoney(-1234.5, 'en', 'USD')).toBe('-$1 234.50');
+      expect(formatMoney(-0.001, 'en', 'USD')).toBe('$0.00');
     });
   });
 });
