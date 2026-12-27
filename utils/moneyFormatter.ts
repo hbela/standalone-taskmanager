@@ -69,6 +69,8 @@ export function formatMoney(amount: number, lang: string, currency: string): str
 
 // A complete amount with thousands signs, such as "1,234.56" or "1.234,56"
 const GROUPED_AMOUNT = /^\D*(\d{1,3}(?:([.,])\d{3})(?:\2\d{3})*)(?!\2)[.,](\d{1,2})\D*$/;
+// Thousands signs only: "1.234.567" in any currency, "1.234" only without decimals
+const GROUPED_WHOLE = /^\D*[1-9]\d{0,2}([.,])\d{3}(\1\d{3})*\D*$/;
 
 export function sanitizeMoneyInput(text: string, lang: string, currency: string): string {
   const { delimiter, separator } = getInputFormat(lang, currency);
@@ -77,8 +79,11 @@ export function sanitizeMoneyInput(text: string, lang: string, currency: string)
   // \s also matches the no-break spaces in pasted text
   let clean = text.replace(/\s/g, '');
   const grouped = clean.match(GROUPED_AMOUNT);
+  const groupedWhole = clean.match(GROUPED_WHOLE);
   if (grouped) {
     clean = `${grouped[1].replace(/[.,]/g, '')}.${grouped[3]}`;
+  } else if (groupedWhole && (decimals === 0 || groupedWhole[2])) {
+    clean = clean.replace(/[.,]/g, '');
   }
 
   // Accept either decimal sign when typing, so that "12,34" never becomes 1234

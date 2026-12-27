@@ -64,6 +64,26 @@ describe('moneyFormatter', () => {
       expect(parseMoneyInput(text, 'hu', 'HUF')).toBe(1234);
     });
 
+    it.each(['1.234', '1,234', '1 234', '1.234 Ft'])('reads %s as thousands in HUF', (text) => {
+      expect(parseMoneyInput(text, 'hu', 'HUF')).toBe(1234);
+    });
+
+    it('does not mistake other HUF decimals for thousands', () => {
+      expect(parseMoneyInput('0,500', 'hu', 'HUF')).toBe(0);
+      expect(parseMoneyInput('12.3456', 'hu', 'HUF')).toBe(12);
+    });
+
+    it.each(['1.234.567', '1,234,567'])('reads repeated signs in %s as thousands in every currency', (text) => {
+      for (const currency of ['USD', 'GBP', 'EUR', 'HUF']) {
+        expect(parseMoneyInput(text, 'hu', currency)).toBe(1234567);
+      }
+    });
+
+    it('keeps a single sign as a decimal sign in currencies with decimals', () => {
+      expect(parseMoneyInput('1.234', 'de', 'EUR')).toBe(1.23);
+      expect(parseMoneyInput('1,234', 'en', 'USD')).toBe(1.23);
+    });
+
     it('keeps a decimal sign while the user is still typing', () => {
       expect(sanitizeMoneyInput('12,', 'de', 'EUR')).toBe('12,');
       expect(sanitizeMoneyInput('12,', 'en', 'USD')).toBe('12.');

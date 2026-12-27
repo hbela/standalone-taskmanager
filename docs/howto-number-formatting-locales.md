@@ -167,7 +167,13 @@ export function sanitizeMoneyInput(text: string, lang: string, currency: string)
     clean = `${pasted[1].replace(/[.,]/g, '')}.${pasted[3]}`;
   }
 
-  // The first dot OR comma is the decimal sign, whatever the language
+  // '1.234.567' has only thousands signs; so does '1.234' in a currency without decimals
+  const groupedWhole = clean.match(/^\D*[1-9]\d{0,2}([.,])\d{3}(\1\d{3})*\D*$/);
+  if (groupedWhole && (decimals === 0 || groupedWhole[2])) {
+    clean = clean.replace(/[.,]/g, '');
+  }
+
+  // Otherwise the first dot OR comma is the decimal sign, whatever the language
   const [whole, ...rest] = clean.split(/[.,]/);
   const grouped = group(whole.replace(/\D/g, ''), signs.thousands);
   if (decimals === 0 || rest.length === 0) return grouped;
@@ -202,11 +208,12 @@ export function parseNumber(text: string, lang: string): number | null {
 }
 ```
 
-Four details that are easy to get wrong:
+Five details that are easy to get wrong:
 
 - **The order in parsing.** Remove the thousands signs first, then turn the decimal sign into a dot. In German the reverse order turns `1.234,5` into `1.234.5`.
 - **All kinds of spaces.** Text pasted from a French page often contains `\u202f`. Use `\s`, not `' '`.
 - **The dot in a regular expression.** `.` matches every character, so it must be escaped as `\.`.
+- **One case stays ambiguous.** `1,234` in USD or `1.234` in EUR is read as `1.23`. While someone is typing, the first sign has to be a decimal sign.
 - **Money fields do not accept a minus sign.** `-12` is read as `12`, both here and in the app, because a bill is never negative.
 
 ### Why not only `Intl.NumberFormat`?
@@ -307,6 +314,11 @@ describe.each(LANGS)('money in %s', (lang) => {
     expect(parseMoneyInput(text, lang, 'EUR')).toBe(1234.56);
   });
 
+  it('reads thousands signs without decimals', () => {
+    expect(parseMoneyInput('1.234', lang, 'HUF')).toBe(1234);
+    expect(parseMoneyInput('1,234,567', lang, 'EUR')).toBe(1234567);
+  });
+
   it('returns null when there is no number', () => {
     for (const text of ['', ',', 'abc']) {
       expect(parseMoneyInput(text, lang, 'EUR')).toBeNull();
@@ -375,13 +387,14 @@ es: { thousands: '.', decimal: ',' },
 
 ## 8. Bugs this approach fixed in the app
 
-Until 2026-12-26, [utils/moneyFormatter.ts](../utils/moneyFormatter.ts) had these four bugs. They are good test cases for any new implementation.
+Until 2026-12-26, [utils/moneyFormatter.ts](../utils/moneyFormatter.ts) had these five bugs. They are good test cases for any new implementation.
 
 | Input | Old result | Now | Cause |
 |---|---|---|---|
 | Typing `12,34` in USD or GBP, any language | `1234` | `12.34` | The comma was dropped, so the amount was 100 times too large. |
 | Displaying 1234.5 CHF in German | `fr. 1,23450` | `1 234,50 CHF` | The code guessed wrongly which signs a formatting package used for currencies missing from its table. |
 | Pasting `1,234.56` or `1.234,56` in EUR | `1.23` | `1234.56` | The first sign was always taken as the decimal sign. |
+| Pasting `1.234` in HUF | `1` | `1234` | Without decimals, a group of three digits can only be thousands. |
 | 99.9 HUF | list `100 Ft`, input `99` | `100` in both | One function rounded, the other cut off. |
 
 CHF and PLN are not in the currency menu, but `getCurrencyForRegion()` makes them the default on Swiss and Polish phones.
