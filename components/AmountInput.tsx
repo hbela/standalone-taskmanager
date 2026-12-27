@@ -5,7 +5,6 @@ import { useTranslation } from '../hooks/useTranslation';
 import {
   decimalsFor,
   formatMoneyInputValue,
-  getInputFormat,
   parseMoneyInput,
   sanitizeMoneyInput,
 } from '../utils/moneyFormatter';
@@ -31,28 +30,40 @@ export default function AmountInput({
 }: AmountInputProps) {
   const { locale } = useTranslation();
   const theme = useTheme();
-  const { separator } = getInputFormat(locale, currency);
   const precision = decimalsFor(currency);
   const [text, setText] = React.useState(formatMoneyInputValue(value, locale, currency));
 
+  const format = `${locale}|${currency}`;
+  const shownFormat = React.useRef(format);
+
   React.useEffect(() => {
     if (precision === 0 && value !== null && !Number.isInteger(value)) {
-      onChangeValue(Math.trunc(value));
+      onChangeValue(Math.round(value));
       return;
     }
 
-    if (parseMoneyInput(text, locale, currency) === value) {
+    // The same amount is written differently after a language or currency change
+    const formatChanged = shownFormat.current !== format;
+    shownFormat.current = format;
+    if (!formatChanged && parseMoneyInput(text, locale, currency) === value) {
       return;
     }
 
     setText(formatMoneyInputValue(value, locale, currency));
-  }, [currency, locale, onChangeValue, precision, separator, text, value]);
+  }, [currency, format, locale, onChangeValue, precision, text, value]);
 
   const handleChangeText = React.useCallback((nextText: string) => {
     const sanitized = sanitizeMoneyInput(nextText, locale, currency);
     setText(sanitized);
     onChangeValue(parseMoneyInput(sanitized, locale, currency));
   }, [currency, locale, onChangeValue]);
+
+  const handleBlur = () => {
+    // Remove decimals that were typed but do not count
+    if (precision === 0) {
+      setText(formatMoneyInputValue(value, locale, currency));
+    }
+  };
 
   return (
     <TextInput
@@ -70,7 +81,10 @@ export default function AmountInput({
           onChangeText={handleChangeText}
           keyboardType={precision === 0 ? 'number-pad' : 'decimal-pad'}
           onFocus={props.onFocus}
-          onBlur={props.onBlur}
+          onBlur={(event) => {
+            handleBlur();
+            props.onBlur?.(event);
+          }}
           editable={!disabled}
           style={[
             props.style as TextStyle,
