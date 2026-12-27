@@ -1,7 +1,7 @@
 import { useTranslation } from '@/hooks/useTranslation';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useSpeechRecognitionEvent } from 'expo-speech-recognition';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Alert,
     PermissionsAndroid,
@@ -21,6 +21,12 @@ try {
 
 // Global state to track which button instance is currently listening
 let activeButtonId: string | null = null;
+// Resets that button when another one takes over
+let resetActiveButton: (() => void) | null = null;
+
+// Keep listening briefly after release. The recognizer answers as soon as it is told to stop,
+// so stopping at once loses the last words, or everything.
+const STOP_DELAY_MS = 800;
 
 interface DictationButtonProps {
   id: string; // Unique identifier for this button instance
@@ -29,15 +35,54 @@ interface DictationButtonProps {
 }
 
 export default function DictationButton({ id, onDictationComplete, disabled }: DictationButtonProps) {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const theme = useTheme();
   const [isListening, setIsListening] = useState(false);
   const [permissionGranted, setPermissionGranted] = useState(false);
   const [currentText, setCurrentText] = useState('');
+  const [nothingHeard, setNothingHeard] = useState(false);
+  const partialText = useRef('');
+  const isDelivered = useRef(false);
+  const stopTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   
   // The actual API is in ExpoSpeechRecognitionModule
   const Speech = SpeechModule?.ExpoSpeechRecognitionModule;
   const moduleAvailable = Speech && typeof Speech.requestSpeechRecognizerPermissionsAsync === 'function';
+
+  const clearStopTimer = useCallback(() => {
+    if (stopTimer.current) {
+      clearTimeout(stopTimer.current);
+      stopTimer.current = null;
+    }
+  }, []);
+
+  const finishListening = useCallback(() => {
+    clearStopTimer();
+    partialText.current = '';
+    setIsListening(false);
+    setCurrentText('');
+    if (activeButtonId === id) activeButtonId = null;
+  }, [clearStopTimer, id]);
+
+  // Nothing (more) will be recognised: use the words heard so far, or tell the user
+  const finishWithoutResult = () => {
+    const heard = partialText.current.trim();
+    finishListening();
+    if (heard) {
+      onDictationComplete(heard);
+    } else {
+      setNothingHeard(true);
+    }
+  };
+
+  // Do not leave the microphone on when the screen closes
+  useEffect(() => () => {
+    clearStopTimer();
+    if (activeButtonId === id) {
+      activeButtonId = null;
+      Speech?.abort?.();
+    }
+  }, [Speech, clearStopTimer, id]);
 
   // Listen for speech recognition results - only process if this is the active button
   useSpeechRecognitionEvent('result', (event: any) => {
@@ -48,13 +93,15 @@ export default function DictationButton({ id, onDictationComplete, disabled }: D
     
     console.log(`[DictationButton:${id}] Result event:`, event);
     if (event.results && event.results.length > 0) {
-      const transcript = event.results[0]?.transcript || event.results[0];
+      const transcript: string = event.results[0]?.transcript ?? '';
       console.log(`[DictationButton:${id}] Transcript:`, transcript);
       setCurrentText(transcript);
+      if (transcript.trim()) partialText.current = transcript;
       
       // If this is the final result, call the completion handler
       if (event.isFinal && transcript.trim()) {
         console.log(`[DictationButton:${id}] Final result, calling onDictationComplete`);
+        isDelivered.current = true;
         onDictationComplete(transcript);
       }
     }
@@ -68,9 +115,11 @@ export default function DictationButton({ id, onDictationComplete, disabled }: D
     }
     
     console.log(`[DictationButton:${id}] Speech ended`);
-    setIsListening(false);
-    setCurrentText('');
-    activeButtonId = null; // Clear the active button
+    if (isDelivered.current) {
+      finishListening();
+    } else {
+      finishWithoutResult();
+    }
   });
 
   // Listen for errors - only process if this button was listening
@@ -83,36 +132,23 @@ export default function DictationButton({ id, onDictationComplete, disabled }: D
       return;
     }
 
-    // Handle benign errors (no-speech, aborted) without showing scary logs
-    if (event.error === 'no-speech') {
-      console.log(`[DictationButton:${id}] No speech detected - user did not speak`);
-      setIsListening(false);
-      setCurrentText('');
-      if (activeButtonId === id) activeButtonId = null;
+    if (event.error === 'no-speech' || event.error === 'speech-timeout') {
+      finishWithoutResult();
       return;
     }
-    
+
     if (event.error === 'aborted') {
-      console.log(`[DictationButton:${id}] Recognition aborted - user stopped`);
-      setIsListening(false);
-      setCurrentText('');
-      if (activeButtonId === id) activeButtonId = null;
+      finishListening();
       return;
     }
-    
+
     // Log genuine errors
     console.error(`[DictationButton:${id}] Error event:`, JSON.stringify(event, null, 2));
     console.error(`[DictationButton:${id}] Error type:`, event.error);
     console.error(`[DictationButton:${id}] Error message:`, event.message);
     
-    setIsListening(false);
-    setCurrentText('');
-    
-    // Only clear activeButtonId if this was the active button
-    if (activeButtonId === id) {
-      activeButtonId = null;
-    }
-    
+    finishListening();
+
     // Show alert for actual errors
     Alert.alert(
       t('common.error'), 
@@ -165,48 +201,55 @@ export default function DictationButton({ id, onDictationComplete, disabled }: D
     }
 
     try {
+      if (activeButtonId !== null && activeButtonId !== id) resetActiveButton?.();
+      clearStopTimer();
+      partialText.current = '';
+      isDelivered.current = false;
+      setNothingHeard(false);
+
       // Set this button as the active one
       activeButtonId = id;
+      resetActiveButton = finishListening;
       setIsListening(true);
       
-      console.log(`[DictationButton:${id}] Starting speech recognition with locale:`, locale);
+      // The recognizer needs the region too: with only "en" it finds no offline language pack
+      const lang = t('common.locale');
+      console.log(`[DictationButton:${id}] Starting speech recognition with locale:`, lang);
       
       // Try to start speech recognition
       if (typeof Speech.start === 'function') {
-        await Speech.start({ lang: locale });
+        await Speech.start({ lang, interimResults: true });
         console.log(`[DictationButton:${id}] Started listening`);
       } else {
         console.error(`[DictationButton:${id}] No start method found`);
         Alert.alert(t('common.error'), 'Speech recognition API not available');
-        setIsListening(false);
-        activeButtonId = null;
+        finishListening();
       }
     } catch (error) {
       console.error(`[DictationButton:${id}] START error:`, error);
       Alert.alert(t('common.error'), t('dictation.startError'));
-      setIsListening(false);
-      activeButtonId = null;
+      finishListening();
     }
   };
 
-  // Function to STOP listening
-  const stopListening = async () => {
-    if (!Speech || !isListening) return;
-    
-    try {
-      console.log(`[DictationButton:${id}] Stopping speech recognition`);
-      
-      if (typeof Speech.stop === 'function') {
-        await Speech.stop();
+  // Function to STOP listening, shortly after the button is released
+  const stopListening = () => {
+    if (!Speech || activeButtonId !== id) return;
+
+    clearStopTimer();
+    stopTimer.current = setTimeout(() => {
+      stopTimer.current = null;
+      // Another button may have started in the meantime
+      if (activeButtonId !== id) return;
+
+      try {
+        // The 'result', 'error' and 'end' listeners handle the rest
+        Speech.stop();
+      } catch (error) {
+        console.error(`[DictationButton:${id}] STOP error:`, error);
+        finishListening();
       }
-      
-      // The 'end' event listener will handle the rest
-      console.log(`[DictationButton:${id}] Stop requested`);
-    } catch (error) {
-      console.error(`[DictationButton:${id}] STOP error:`, error);
-      setIsListening(false);
-      activeButtonId = null;
-    }
+    }, STOP_DELAY_MS);
   };
 
   // If module is not available, show a message
@@ -277,6 +320,12 @@ export default function DictationButton({ id, onDictationComplete, disabled }: D
           <Text style={styles.previewText}>{currentText}</Text>
         </View>
       ) : null}
+
+      {nothingHeard ? (
+        <Text style={[styles.hintText, { color: theme.colors.error }]} accessibilityLiveRegion="polite">
+          {t('dictation.noSpeech')}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -334,6 +383,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#555',
     marginBottom: 4,
+  },
+  hintText: {
+    marginTop: 8,
+    fontSize: 13,
   },
   previewText: {
     fontSize: 15,
