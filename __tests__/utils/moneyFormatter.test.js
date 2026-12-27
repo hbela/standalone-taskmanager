@@ -109,7 +109,8 @@ describe('moneyFormatter', () => {
     it('keeps HUF as whole grouped units', () => {
       expect(parseMoneyInput('120 000', 'hu', 'HUF')).toBe(120000);
       expect(sanitizeMoneyInput('120000', 'hu', 'HUF')).toBe('120 000');
-      expect(sanitizeMoneyInput('12,34', 'hu', 'HUF')).toBe('12');
+      // The decimals stay visible while typing, but do not count
+      expect(sanitizeMoneyInput('12,34', 'hu', 'HUF')).toBe('12,34');
       expect(parseMoneyInput('12,34', 'hu', 'HUF')).toBe(12);
     });
 

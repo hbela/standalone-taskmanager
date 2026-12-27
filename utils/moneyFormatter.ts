@@ -69,8 +69,10 @@ export function formatMoney(amount: number, lang: string, currency: string): str
 
 // A complete amount with thousands signs, such as "1,234.56" or "1.234,56"
 const GROUPED_AMOUNT = /^\D*(\d{1,3}(?:([.,])\d{3})(?:\2\d{3})*)(?!\2)[.,](\d{1,2})\D*$/;
-// Thousands signs only: "1.234.567" in any currency, "1.234" only without decimals
-const GROUPED_WHOLE = /^\D*[1-9]\d{0,2}([.,])\d{3}(\1\d{3})*\D*$/;
+// Repeated thousands signs, such as "1.234.567"
+const REPEATED_GROUPS = /^\D*[1-9]\d{0,2}([.,])\d{3}(?:\1\d{3})+\D*$/;
+// Without decimals "1.234" is grouped too, and so is "1 234,567": the field has already regrouped the start
+const GROUPS_WITHOUT_DECIMALS = /^\D*[1-9]\d{0,2}(?:[\s.,]\d{3})*[.,]\d{3}\D*$/;
 
 export function sanitizeMoneyInput(text: string, lang: string, currency: string): string {
   const { delimiter, separator } = getInputFormat(lang, currency);
@@ -79,25 +81,32 @@ export function sanitizeMoneyInput(text: string, lang: string, currency: string)
   // \s also matches the no-break spaces in pasted text
   let clean = text.replace(/\s/g, '');
   const grouped = clean.match(GROUPED_AMOUNT);
-  const groupedWhole = clean.match(GROUPED_WHOLE);
   if (grouped) {
     clean = `${grouped[1].replace(/[.,]/g, '')}.${grouped[3]}`;
-  } else if (groupedWhole && (decimals === 0 || groupedWhole[2])) {
+  } else if (REPEATED_GROUPS.test(clean) || (decimals === 0 && GROUPS_WITHOUT_DECIMALS.test(text))) {
     clean = clean.replace(/[.,]/g, '');
   }
 
   // Accept either decimal sign when typing, so that "12,34" never becomes 1234
   const [integerPart, ...rest] = clean.split(/[.,]/);
   const groupedInteger = groupIntegerPart(integerPart.replace(/\D/g, ''), delimiter);
-  if (decimals === 0 || rest.length === 0) {
+  if (rest.length === 0) {
     return groupedInteger;
   }
 
-  return `${groupedInteger}${separator}${rest.join('').replace(/\D/g, '').slice(0, decimals)}`;
+  const fraction = rest.join('').replace(/\D/g, '');
+  if (decimals === 0) {
+    // Keep the typed sign, or the next digits would join the whole amount: "12,34" -> 1234.
+    // parseMoneyInput ignores this part. A third digit makes it a thousands group.
+    return `${groupedInteger}${clean.match(/[.,]/)?.[0]}${fraction.slice(0, 3)}`;
+  }
+
+  return `${groupedInteger}${separator}${fraction.slice(0, decimals)}`;
 }
 
 export function parseMoneyInput(text: string, lang: string, currency: string): number | null {
-  const sanitized = sanitizeMoneyInput(text, lang, currency);
+  const typed = sanitizeMoneyInput(text, lang, currency);
+  const sanitized = decimalsFor(currency) === 0 ? typed.split(/[.,]/)[0] : typed;
   const { delimiter, separator } = getInputFormat(lang, currency);
 
   if (!sanitized || sanitized === separator) {

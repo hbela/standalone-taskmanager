@@ -167,25 +167,34 @@ export function sanitizeMoneyInput(text: string, lang: string, currency: string)
     clean = `${pasted[1].replace(/[.,]/g, '')}.${pasted[3]}`;
   }
 
-  // '1.234.567' has only thousands signs; so does '1.234' in a currency without decimals
-  const groupedWhole = clean.match(/^\D*[1-9]\d{0,2}([.,])\d{3}(\1\d{3})*\D*$/);
-  if (groupedWhole && (decimals === 0 || groupedWhole[2])) {
+  // '1.234.567' has only thousands signs
+  const isRepeated = /^\D*[1-9]\d{0,2}([.,])\d{3}(?:\1\d{3})+\D*$/.test(clean);
+  // Without decimals so does '1.234', and '1 234,567': the field has already regrouped the start
+  const isGrouped = decimals === 0 && /^\D*[1-9]\d{0,2}(?:[\s.,]\d{3})*[.,]\d{3}\D*$/.test(text);
+  if (isRepeated || isGrouped) {
     clean = clean.replace(/[.,]/g, '');
   }
 
   // Otherwise the first dot OR comma is the decimal sign, whatever the language
   const [whole, ...rest] = clean.split(/[.,]/);
   const grouped = group(whole.replace(/\D/g, ''), signs.thousands);
-  if (decimals === 0 || rest.length === 0) return grouped;
+  if (rest.length === 0) return grouped;
+
+  const fraction = rest.join('').replace(/\D/g, '');
+  if (decimals === 0) {
+    // Keep the typed sign, or the next digits would join the whole amount: '12,34' -> 1234.
+    // parseMoneyInput ignores this part. A third digit makes it a thousands group.
+    return `${grouped}${clean.match(/[.,]/)?.[0]}${fraction.slice(0, 3)}`;
+  }
 
   // Keep a trailing sign: the user may be halfway through typing '12,5'
-  const fraction = rest.join('').replace(/\D/g, '').slice(0, decimals);
-  return `${grouped}${signs.decimal}${fraction}`;
+  return `${grouped}${signs.decimal}${fraction.slice(0, decimals)}`;
 }
 
 /** '1 234,5' -> 1234.5, and null when there is no number. */
 export function parseMoneyInput(text: string, lang: string, currency: string): number | null {
-  const clean = sanitizeMoneyInput(text, lang, currency);
+  const typed = sanitizeMoneyInput(text, lang, currency);
+  const clean = currencyRule(currency).decimals === 0 ? typed.split(/[.,]/)[0] : typed;
   if (!/\d/.test(clean)) return null;
   return Number(clean.replace(/\s/g, '').replace(',', '.'));
 }
@@ -244,13 +253,26 @@ const handleChangeText = (nextText: string) => {
 };
 
 // Outside change (form reset, another currency or language): rewrite the text
+const format = `${locale}|${currency}`;
+const shownFormat = React.useRef(format);
 React.useEffect(() => {
-  if (parseMoneyInput(text, locale, currency) === value) return;
+  const formatChanged = shownFormat.current !== format;
+  shownFormat.current = format;
+  if (!formatChanged && parseMoneyInput(text, locale, currency) === value) return;
   setText(formatMoneyInput(value, locale, currency));
-}, [currency, locale, text, value]);
+}, [currency, format, locale, text, value]);
+
+// Without decimals: remove a typed ',34' when the user leaves the field
+const handleBlur = () => {
+  if (decimals === 0) setText(formatMoneyInput(value, locale, currency));
+};
 ```
 
-The early `return` in the effect matters. `12,` and `12` are the same number, so the text the user is typing is left alone. The app's version also rounds the amount when the user switches to a currency without decimals.
+The early `return` in the effect matters. `12,` and `12` are the same number, so the text the user is typing is left alone. After a currency change the text must be rewritten even if the number is the same: `12,34` in EUR is `12.34` in USD.
+
+In a currency without decimals, never delete the comma while the user types. If you do, `12,` becomes `12`, and the next two digits turn it into `1234`. Keep the sign on the screen, ignore what follows it, and tidy up on blur.
+
+The app's version also rounds the amount when the user switches to a currency without decimals.
 
 Choose the keyboard from the number of decimals:
 
@@ -316,7 +338,15 @@ describe.each(LANGS)('money in %s', (lang) => {
 
   it('reads thousands signs without decimals', () => {
     expect(parseMoneyInput('1.234', lang, 'HUF')).toBe(1234);
+    expect(parseMoneyInput('1 234,567', lang, 'HUF')).toBe(1234567);
     expect(parseMoneyInput('1,234,567', lang, 'EUR')).toBe(1234567);
+  });
+
+  it('ignores decimals in HUF, also when typed key by key', () => {
+    let text = '';
+    for (const key of '12,34') text = sanitizeMoneyInput(text + key, lang, 'HUF');
+    expect(text).toBe('12,34');
+    expect(parseMoneyInput(text, lang, 'HUF')).toBe(12);
   });
 
   it('returns null when there is no number', () => {
@@ -387,7 +417,7 @@ es: { thousands: '.', decimal: ',' },
 
 ## 8. Bugs this approach fixed in the app
 
-Until 2026-12-26, [utils/moneyFormatter.ts](../utils/moneyFormatter.ts) had these five bugs. They are good test cases for any new implementation.
+Until 2026-12-26, [utils/moneyFormatter.ts](../utils/moneyFormatter.ts) had these six bugs. They are good test cases for any new implementation.
 
 | Input | Old result | Now | Cause |
 |---|---|---|---|
@@ -395,6 +425,7 @@ Until 2026-12-26, [utils/moneyFormatter.ts](../utils/moneyFormatter.ts) had thes
 | Displaying 1234.5 CHF in German | `fr. 1,23450` | `1 234,50 CHF` | The code guessed wrongly which signs a formatting package used for currencies missing from its table. |
 | Pasting `1,234.56` or `1.234,56` in EUR | `1.23` | `1234.56` | The first sign was always taken as the decimal sign. |
 | Pasting `1.234` in HUF | `1` | `1234` | Without decimals, a group of three digits can only be thousands. |
+| Typing `12,34` key by key in HUF | `1234` | `12` | The comma was deleted at once, so the next digits joined the whole amount. |
 | 99.9 HUF | list `100 Ft`, input `99` | `100` in both | One function rounded, the other cut off. |
 
 CHF and PLN are not in the currency menu, but `getCurrencyForRegion()` makes them the default on Swiss and Polish phones.
