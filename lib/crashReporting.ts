@@ -3,7 +3,7 @@ import { crash, getCrashlytics, recordError } from '@react-native-firebase/crash
 /**
  * Crash reporting through Firebase Crashlytics: crashes and unexpected errors only.
  *
- * The support screen promises "No tracking", so never attach a user id, an email address or
+ * The support screen promises "No ad tracking", so never attach a user id, an email address or
  * task text here, and do not add Firebase Analytics or Performance Monitoring.
  *
  * Crashlytics is off in debug builds and on in release builds (preview and production) by default.
