@@ -53,3 +53,7 @@ app-example
 
 # Tester email addresses (private)
 docs/testers.csv
+
+# Gradle caches and personal notes
+.gradle/
+docs/tmp/
