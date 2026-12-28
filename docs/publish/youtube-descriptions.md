@@ -65,3 +65,75 @@ https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
 
 #feladatkezelő #teendőlista #Android
 ```
+
+---
+
+## Français
+
+Translated title and description for the English video (YouTube Studio → Subtitles → French).
+Subtitles: `task-manager-promo-en-v4-start.fr.srt`.
+
+**Titre**
+
+Standalone Taskmanager – Gestionnaire de tâches simple avec rappels pour Android
+
+**Description**
+
+```
+Standalone Taskmanager est un gestionnaire de tâches gratuit pour Android. Il réunit vos tâches, vos rappels et vos coûts dans une seule application simple.
+
+✅ Les rappels arrivent même quand le téléphone est verrouillé
+🎙️ Créez des tâches à la voix, sans taper
+🔁 Tâches récurrentes : chaque jour, semaine, mois ou année
+📋 Voyez ce qui est en attente, en retard ou terminé, et retrouvez une tâche en quelques secondes
+📅 Calendrier : touchez un jour pour voir ses tâches
+💰 Tableau de bord : vos coûts par mois et par catégorie
+🔒 Vos tâches restent sur votre téléphone, aucun compte nécessaire
+☁️ Exportez vos tâches terminées vers votre propre Google Drive, uniquement quand vous le décidez
+🌍 En français, anglais, hongrois et allemand, en mode clair ou sombre
+
+Gratuit. Pas de publicités, pas d’abonnements, pas de frais cachés.
+
+Vidéo en anglais avec sous-titres français.
+
+Disponible sur Google Play :
+https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
+
+#GestionnaireDeTâches #ListeDeTâches #Android
+```
+
+---
+
+## Deutsch
+
+Translated title and description for the English video (YouTube Studio → Subtitles → German).
+Subtitles: `task-manager-promo-en-v4-start.de.srt`.
+
+**Titel**
+
+Standalone Taskmanager – Einfache Aufgabenverwaltung mit Erinnerungen für Android
+
+**Beschreibung**
+
+```
+Standalone Taskmanager ist eine kostenlose Aufgabenverwaltung für Android. Aufgaben, Erinnerungen und Kosten haben Sie in einer einfachen App im Griff.
+
+✅ Erinnerungen kommen auch bei gesperrtem Handy an
+🎙️ Aufgaben per Sprache erstellen, ganz ohne Tippen
+🔁 Wiederkehrende Aufgaben: täglich, wöchentlich, monatlich oder jährlich
+📋 Sehen Sie, was ausstehend, überfällig oder erledigt ist, und finden Sie jede Aufgabe in Sekunden
+📅 Kalender: Tippen Sie auf einen Tag, um seine Aufgaben zu sehen
+💰 Übersicht: Ihre Kosten nach Monat und Kategorie
+🔒 Ihre Aufgaben bleiben auf Ihrem Handy, kein Konto nötig
+☁️ Erledigte Aufgaben in Ihr eigenes Google Drive exportieren, nur wenn Sie es möchten
+🌍 Auf Deutsch, Englisch, Ungarisch und Französisch, im hellen oder dunklen Design
+
+Kostenlos. Keine Werbung, keine Abonnements, keine versteckten Gebühren.
+
+Video auf Englisch mit deutschen Untertiteln.
+
+Jetzt bei Google Play:
+https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
+
+#Aufgabenverwaltung #ToDoListe #Android
+```
