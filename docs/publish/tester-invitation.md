@@ -2,9 +2,9 @@
 
 Before sending:
 
-- **Google Group:** create a group (for example *standalone-taskmanager-testers*) at groups.google.com, set "Who can join" to *Anyone can ask* or *Anyone on the web can join*, and add the group's address in Play Console under Testing → Closed testing → Testers. Replace `[GROUP LINK]` with the group's link. If you add testers by email instead, replace step 1 with "Send me the Gmail address you use on your Android phone".
+- **Google Group:** the link is filled in (https://groups.google.com/g/standalonetaskmanager). "Who can join" must be *Anyone on the web can join*, and the group's email address must be added in Play Console under Testing → Closed testing → Testers.
 - **Opt-in link:** check it against Play Console (Testers → "How testers join your test").
-- **Video:** replace `[VIDEO LINK]` with the Unlisted YouTube link (English or Hungarian video), or delete that line.
+- **Video:** the Unlisted YouTube links are filled in (English: https://youtu.be/kBicSRt5qKM, Hungarian: https://youtu.be/faL4iX_tut0).
 - **Google Drive export** is left out of the things to try: the sign-in project is still in Testing mode, so it only works for accounts listed there.
 - Sign with your name.
 
@@ -18,12 +18,12 @@ Hi!
 
 I've built an Android app called **Standalone Taskmanager**: tasks, reminders and costs in one simple app. Before Google lets me publish it on the Play Store, at least 12 people have to test it for 14 days. I'd be very grateful if you could be one of them.
 
-A 2-minute video shows what it does: [VIDEO LINK]
+A 2-minute video shows what it does: https://youtu.be/kBicSRt5qKM
 
 **How to join (about 5 minutes, on your Android phone):**
 
 1. Join the tester group with the Google account you use on your phone:
-   👉 [GROUP LINK]
+   👉 https://groups.google.com/g/standalonetaskmanager
 2. Open this link with the same account and tap **"Become a tester"**:
    👉 https://play.google.com/apps/testing/com.standalonetaskmanager.app
 3. Install the app from Google Play:
@@ -50,10 +50,34 @@ Thank you so much, it really helps!
 ### Short version (chat, WhatsApp, Reddit)
 
 Hi! I need 12 Android testers for 14 days so Google lets me publish my app **Standalone Taskmanager** (tasks, reminders, costs). It takes 5 minutes:
-1. Join the group: [GROUP LINK]
+1. Join the group: https://groups.google.com/g/standalonetaskmanager
 2. Tap "Become a tester": https://play.google.com/apps/testing/com.standalonetaskmanager.app
 3. Install: https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
 Please stay in the test for 14 days. Any feedback is welcome. Thank you! 🙏
+
+---
+
+### Developer communities (Reddit and similar)
+
+**Title: Test for test: Standalone Taskmanager (tasks, reminders, costs). I'll test your app in return**
+
+Hi everyone! I need at least 12 testers for 14 days for my closed test, and I'm happy to test your app in return.
+
+**Standalone Taskmanager** is an Android app that keeps tasks, reminders and costs in one place. You can set up recurring tasks, dictate a task, and add costs to it. It's available in English, Hungarian, French and German.
+
+2-minute video: https://youtu.be/kBicSRt5qKM
+
+**How to join (use the same Google account for all three steps):**
+
+1. Join the group: https://groups.google.com/g/standalonetaskmanager
+2. Tap "Become a tester": https://play.google.com/apps/testing/com.standalonetaskmanager.app
+3. Install: https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
+
+Please stay opted in and keep the app installed for at least 14 days, and open it a few times. I'd especially like to know whether your reminders arrive on time, and on which phone.
+
+**Want me to test yours?** Comment "joined" with your own links. I'll join, stay for the full 14 days and send you feedback too.
+
+Thank you!
 
 ---
 
@@ -65,12 +89,12 @@ Szia!
 
 Készítettem egy Android-alkalmazást **Standalone Taskmanager** néven: feladatok, emlékeztetők és költségek egy egyszerű alkalmazásban. Mielőtt a Google engedi kiadni a Play Áruházban, legalább 12 embernek kell 14 napig tesztelnie. Nagyon hálás lennék, ha te is közéjük tartoznál.
 
-Egy 2 perces videó megmutatja, mit tud: [VIDEO LINK]
+Egy 2 perces videó megmutatja, mit tud: https://youtu.be/faL4iX_tut0
 
 **Így csatlakozhatsz (kb. 5 perc, az Android-telefonodon):**
 
 1. Lépj be a tesztelői csoportba azzal a Google-fiókkal, amelyet a telefonodon használsz:
-   👉 [GROUP LINK]
+   👉 https://groups.google.com/g/standalonetaskmanager
 2. Ugyanazzal a fiókkal nyisd meg ezt a linket, és koppints a tesztelővé válás gombjára („Become a tester”):
    👉 https://play.google.com/apps/testing/com.standalonetaskmanager.app
 3. Telepítsd az alkalmazást a Google Playről:
@@ -97,7 +121,7 @@ Nagyon köszönöm, rengeteget segítesz vele!
 ### Rövid változat (chat, WhatsApp, Messenger)
 
 Szia! 12 Android-tesztelőre van szükségem 14 napra, hogy a Google engedje kiadni a **Standalone Taskmanager** alkalmazásomat (feladatok, emlékeztetők, költségek). 5 perc az egész:
-1. Lépj be a csoportba: [GROUP LINK]
+1. Lépj be a csoportba: https://groups.google.com/g/standalonetaskmanager
 2. Koppints a „Become a tester” gombra: https://play.google.com/apps/testing/com.standalonetaskmanager.app
 3. Telepítsd: https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
 Kérlek, 14 napig maradj a tesztben. Minden visszajelzésnek örülök. Köszönöm! 🙏
