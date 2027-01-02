@@ -130,3 +130,28 @@ Szia! 12 Android-tesztelőre van szükségem 14 napra, hogy a Google engedje kia
 3. Telepítsd: https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
    Ezt a linket az Android-telefonodon, a Play Áruház alkalmazásban nyisd meg. Ha böngészőben koppintasz a Telepítés gombra, lehet, hogy csak annyit ír ki, hogy az alkalmazás hamarosan települ.
 Kérlek, 14 napig maradj a tesztben. Minden visszajelzésnek örülök. Köszönöm! 🙏
+
+---
+
+### Fejlesztői közösségek (Reddit, Facebook-csoportok)
+
+**Cím: Teszt tesztért: Standalone Taskmanager (feladatok, emlékeztetők, költségek). Cserébe tesztelem a te appodat**
+
+Sziasztok! Legalább 12 tesztelőt keresek 14 napra az appom zárt teszteléséhez, és cserébe szívesen tesztelem a tiéteket.
+
+A **Standalone Taskmanager** egy androidos app, amely egy helyen kezeli a feladatokat, az emlékeztetőket és a költségeket. Létrehozhatsz ismétlődő feladatokat, diktálhatsz feladatot, és költséget is rendelhetsz hozzá. Magyar, angol, francia és német nyelven érhető el.
+
+2 perces videó: https://youtu.be/faL4iX_tut0
+
+**Így csatlakozhatsz (mindhárom lépésnél ugyanazt a Google-fiókot használd):**
+
+1. Lépj be a csoportba: https://groups.google.com/g/standalonetaskmanager
+2. Koppints a tesztelővé válás gombjára („Become a tester”): https://play.google.com/apps/testing/com.standalonetaskmanager.app
+3. Telepítsd az appot: https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
+   Ezt a linket az Android-telefonodon, a Play Áruház alkalmazásban nyisd meg. Ha böngészőben koppintasz a Telepítés gombra, lehet, hogy csak annyit ír ki, hogy az alkalmazás hamarosan települ.
+
+Kérlek, legalább 14 napig maradj a tesztben, ne töröld az appot, és nyisd meg néhányszor. Főleg arra vagyok kíváncsi, hogy időben megérkeznek-e az emlékeztetők, és milyen telefonon próbáltad.
+
+**Teszteljem a tiédet is?** Írd meg kommentben, hogy csatlakoztál, és küldd el a saját linkjeidet. Én is csatlakozom, végig benne maradok a 14 napban, és visszajelzést is küldök.
+
+Köszönöm!
