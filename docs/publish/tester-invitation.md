@@ -28,6 +28,7 @@ A 2-minute video shows what it does: https://youtu.be/kBicSRt5qKM
    👉 https://play.google.com/apps/testing/com.standalonetaskmanager.app
 3. Install the app from Google Play:
    👉 https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
+   Open this link on your Android phone, in the Play Store app. If you tap Install in a browser, it may only say "The app will be installed soon".
 
 **What I'm asking of you:**
 
@@ -53,6 +54,7 @@ Hi! I need 12 Android testers for 14 days so Google lets me publish my app **Sta
 1. Join the group: https://groups.google.com/g/standalonetaskmanager
 2. Tap "Become a tester": https://play.google.com/apps/testing/com.standalonetaskmanager.app
 3. Install: https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
+   Open this link on your Android phone, in the Play Store app. If you tap Install in a browser, it may only say "The app will be installed soon".
 Please stay in the test for 14 days. Any feedback is welcome. Thank you! 🙏
 
 ---
@@ -72,6 +74,7 @@ Hi everyone! I need at least 12 testers for 14 days for my closed test, and I'm 
 1. Join the group: https://groups.google.com/g/standalonetaskmanager
 2. Tap "Become a tester": https://play.google.com/apps/testing/com.standalonetaskmanager.app
 3. Install: https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
+   Open this link on your Android phone, in the Play Store app. If you tap Install in a browser, it may only say "The app will be installed soon".
 
 Please stay opted in and keep the app installed for at least 14 days, and open it a few times. I'd especially like to know whether your reminders arrive on time, and on which phone.
 
@@ -99,6 +102,7 @@ Egy 2 perces videó megmutatja, mit tud: https://youtu.be/faL4iX_tut0
    👉 https://play.google.com/apps/testing/com.standalonetaskmanager.app
 3. Telepítsd az alkalmazást a Google Playről:
    👉 https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
+   Ezt a linket az Android-telefonodon, a Play Áruház alkalmazásban nyisd meg. Ha böngészőben koppintasz a Telepítés gombra, lehet, hogy csak annyit ír ki, hogy az alkalmazás hamarosan települ.
 
 **Amit kérnék tőled:**
 
@@ -124,4 +128,5 @@ Szia! 12 Android-tesztelőre van szükségem 14 napra, hogy a Google engedje kia
 1. Lépj be a csoportba: https://groups.google.com/g/standalonetaskmanager
 2. Koppints a „Become a tester” gombra: https://play.google.com/apps/testing/com.standalonetaskmanager.app
 3. Telepítsd: https://play.google.com/store/apps/details?id=com.standalonetaskmanager.app
+   Ezt a linket az Android-telefonodon, a Play Áruház alkalmazásban nyisd meg. Ha böngészőben koppintasz a Telepítés gombra, lehet, hogy csak annyit ír ki, hogy az alkalmazás hamarosan települ.
 Kérlek, 14 napig maradj a tesztben. Minden visszajelzésnek örülök. Köszönöm! 🙏
